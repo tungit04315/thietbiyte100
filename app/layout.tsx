@@ -1,3 +1,4 @@
+import { ScrollFx } from "@/components/scroll-fx";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Script from "next/script";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="pb-16 lg:pb-0">
         <a href="#noi-dung" className="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Bỏ qua menu</a>
         <StoreProvider>
+          <ScrollFx />
           <Header />
           <main id="noi-dung">{children}</main>
           <footer className="bg-navy text-sm text-white/85">

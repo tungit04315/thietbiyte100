@@ -22,7 +22,7 @@ export function ProductCard({ p, h = "h3" }: { p: Product; h?: "h2" | "h3" }) {
         <p className="mt-2 text-lg font-extrabold text-blue">{vnd(p.price)}{p.demo && <span className="ml-1 text-xs font-semibold text-ink/60">giá DEMO</span>}</p>
         {p.inStock !== null && <p className="text-xs">{p.inStock ? "Còn hàng" : "Tạm hết hàng"}</p>}
         <div className="mt-auto grid gap-2 pt-3">
-          <button type="button" onClick={() => add(p.slug)} className="btn btn-primary btn-sm">Thêm vào giỏ</button>
+          <button type="button" onClick={() => add(p.slug)} className="btn btn-primary btn-cart btn-sm">Thêm vào giỏ</button>
           <div className="grid grid-cols-2 gap-2">
             <Link href={`/san-pham/${p.slug}/`} className="btn btn-ghost btn-sm">Chi tiết</Link>
             <Link href={`/khach-mua-si/?sp=${p.slug}#bao-gia`} className="btn btn-ghost btn-sm">Giá sỉ</Link>
@@ -66,7 +66,7 @@ export function BuyBox({ p }: { p: Product }) {
         </div>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <button type="button" className="btn btn-ghost" onClick={() => add(p.slug, qty)}>Thêm vào giỏ hàng</button>
+        <button type="button" className="btn btn-ghost btn-cart" onClick={() => add(p.slug, qty)}>Thêm vào giỏ hàng</button>
         <button type="button" className="btn btn-accent" onClick={buy}>Mua ngay</button>
         <Zalo className="btn btn-ghost">Zalo tư vấn</Zalo>
         <Link className="btn btn-ghost" href={`/khach-mua-si/?sp=${p.slug}#bao-gia`}>Liên hệ báo giá sỉ</Link>
