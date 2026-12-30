@@ -1,3 +1,4 @@
+import { RotatingTitle } from "@/components/rotating-title";
 import Link from "next/link";
 import { Suspense } from "react";
 import { hasDemo, meta, site } from "@/lib/data";
@@ -19,7 +20,7 @@ export default function Home() {
           <div>
             <h1 className="text-[clamp(1.9rem,3.55vw,3rem)] leading-[1.32] font-extrabold text-navy uppercase">
               <span className="block text-[#d97706]">{site.banner.title.split("&")[0]}&amp;</span>
-              <span className="block">{site.banner.title.split("&")[1]?.trim()}</span>
+              <RotatingTitle phrases={[site.banner.title.split("&")[1]?.trim(), ...site.banner.rotate]} />
             </h1>
             <svg viewBox="0 0 320 40" className="ecg mt-4 h-8 w-64 text-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength={1} d="M2 22h90l10-14 16 28 12-22 8 8h180" /></svg>
             <p className="mt-3 max-w-xl text-base sm:text-lg">{site.banner.text}</p>
