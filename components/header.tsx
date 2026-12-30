@@ -67,7 +67,7 @@ export function Header() {
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div aria-hidden="true" className="h-1 bg-[linear-gradient(90deg,var(--color-blue)_50%,var(--color-accent)_50%)]" />
+        <div aria-hidden="true" className="runbar h-1" />
         <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
           <button type="button" className="iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu"><Icon n="menu" className="size-6" /></button>
           <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} /></div>

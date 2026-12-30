@@ -86,3 +86,14 @@
   .letter { animation: letter-in .7s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes letter-in { from { opacity: 0; translate: 0 100%; filter: blur(10px); } }
 }
+
+/* Thanh hai màu trên header: xanh và cam đuổi nhau thành vòng, có vệt sáng lướt qua. */
+.runbar {
+  background:
+    linear-gradient(90deg, transparent 40%, rgb(255 255 255 / .85) 50%, transparent 60%) 200% 0 / 50% 100% no-repeat,
+    linear-gradient(90deg, var(--color-blue), var(--color-blue) 30%, var(--color-accent) 50%, var(--color-accent) 80%, var(--color-blue)) 0 0 / 50% 100% repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .runbar { animation: runbar 2.4s linear infinite; }
+  @keyframes runbar { from { background-position: -100% 0, 0% 0; } to { background-position: 200% 0, 100% 0; } }
+}
