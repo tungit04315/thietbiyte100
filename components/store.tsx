@@ -1,36 +1,41 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { products } from "@/lib/data";
+import { Popup, type Notice } from "./popup";
 
 type Cart = Record<string, number>;
-type Ctx = { cart: Cart; count: number; ready: boolean; add: (slug: string, qty?: number) => void; set: (slug: string, qty: number) => void; clear: () => void; toast: (m: string) => void };
+type Ctx = { cart: Cart; count: number; ready: boolean; add: (slug: string, qty?: number, silent?: boolean) => void; set: (slug: string, qty: number) => void; clear: () => void; notify: (title: string, text?: string) => void };
 const C = createContext<Ctx | null>(null);
 export const useStore = () => useContext(C)!;
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<Cart>({});
   const [ready, setReady] = useState(false);
-  const [msg, setMsg] = useState("");
+  const [notice, setNotice] = useState<Notice | null>(null);
   useEffect(() => {
     try { setCart(JSON.parse(localStorage.getItem("cart") || "{}")); } catch {}
     setReady(true);
   }, []);
   useEffect(() => { if (ready) try { localStorage.setItem("cart", JSON.stringify(cart)); } catch {} }, [cart, ready]);
-  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(""), 3500); return () => clearTimeout(t); }, [msg]);
+
+  const notify = useCallback((title: string, text?: string) => setNotice((n) => ({ title, text, id: (n?.id ?? 0) + 1 })), []);
+  const closeNotice = useCallback(() => setNotice(null), []);
 
   const set = (slug: string, qty: number) => setCart((c) => {
     const next = { ...c };
     if (qty <= 0) delete next[slug]; else next[slug] = Math.min(9999, Math.floor(qty));
     return next;
   });
-  const add = (slug: string, qty = 1) => { setCart((c) => ({ ...c, [slug]: Math.min(9999, (c[slug] || 0) + qty) })); setMsg("Đã thêm sản phẩm vào giỏ hàng"); };
+  const add = (slug: string, qty = 1, silent = false) => {
+    setCart((c) => ({ ...c, [slug]: Math.min(9999, (c[slug] || 0) + qty) }));
+    if (!silent) notify("Đã thêm vào giỏ hàng", `${products.find((p) => p.slug === slug)?.name ?? "Sản phẩm"} × ${qty}`);
+  };
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
 
   return (
-    <C.Provider value={{ cart, count, ready, add, set, clear: () => setCart({}), toast: setMsg }}>
+    <C.Provider value={{ cart, count, ready, add, set, clear: () => setCart({}), notify }}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4 lg:bottom-8">
-        {msg && <p className="drop-in pointer-events-auto rounded-xl bg-navy px-5 py-3 text-sm text-white shadow-lg">{msg}</p>}
-      </div>
+      <Popup notice={notice} onClose={closeNotice} />
     </C.Provider>
   );
 }

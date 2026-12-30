@@ -53,7 +53,7 @@ export function BuyBox({ p }: { p: Product }) {
   const { add } = useStore();
   const [qty, setQty] = useState(1);
   const router = useRouter();
-  const buy = () => { add(p.slug, qty); router.push("/gio-hang/"); };
+  const buy = () => { add(p.slug, qty, true); router.push("/gio-hang/"); };
   return (
     <>
       <p className="mt-4 text-3xl font-extrabold text-blue">{vnd(p.price)}{p.demo && <span className="ml-2 text-sm font-semibold text-ink/60">giá DEMO, không phải giá bán</span>}</p>

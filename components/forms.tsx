@@ -16,8 +16,15 @@ function validate(d: Record<string, string>, required: string[]) {
   return e;
 }
 
-function useSend(kind: string, required: string[], extra: () => Record<string, string> = () => ({}), onOk?: () => void) {
+const done: Record<string, [string, string]> = {
+  "dat-hang": ["Đã gửi yêu cầu đặt hàng", "Đơn chỉ được chốt sau khi nhân viên gọi xác nhận."],
+  "bao-gia-si": ["Đã gửi yêu cầu báo giá", "Doanh nghiệp sẽ liên hệ lại với bạn."],
+  "lien-he": ["Đã gửi liên hệ", "Doanh nghiệp sẽ liên hệ lại với bạn."],
+};
+
+function useSend(kind: keyof typeof done, required: string[], extra: () => Record<string, string> = () => ({}), onOk?: () => void) {
   const [st, setSt] = useState<State>({ s: "idle" });
+  const { notify } = useStore();
   async function submit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const form = ev.currentTarget;
@@ -33,7 +40,7 @@ function useSend(kind: string, required: string[], extra: () => Record<string, s
     try {
       const r = await fetch("/api/yeu-cau/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, data }) });
       if (!r.ok) throw new Error();
-      setSt({ s: "ok" }); form.reset(); onOk?.();
+      setSt({ s: "ok" }); form.reset(); onOk?.(); notify(...done[kind]);
     } catch { setSt({ s: "fail", text }); }
   }
   return { st, submit };
