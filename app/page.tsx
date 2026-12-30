@@ -17,8 +17,11 @@ export default function Home() {
       <section className="bg-[radial-gradient(ellipse_60%_80%_at_85%_40%,#ffe3ad,transparent_70%),linear-gradient(135deg,var(--color-pale),#fff)]">
         <div className="wrap grid items-center gap-4 py-8 lg:grid-cols-[1fr_1.1fr] lg:py-12">
           <div>
-            <h1 className="text-[clamp(1.9rem,4.3vw,3.25rem)] leading-[1.18] font-extrabold text-navy uppercase">{site.banner.title}</h1>
-            <svg viewBox="0 0 320 40" className="ecg mt-3 h-8 w-64 text-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength={1} d="M2 22h90l10-14 16 28 12-22 8 8h180" /></svg>
+            <h1 className="text-[clamp(1.9rem,3.55vw,3rem)] leading-[1.32] font-extrabold text-navy uppercase">
+              <span className="block text-[#d97706]">{site.banner.title.split("&")[0]}&amp;</span>
+              <span className="block">{site.banner.title.split("&")[1]?.trim()}</span>
+            </h1>
+            <svg viewBox="0 0 320 40" className="ecg mt-4 h-8 w-64 text-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength={1} d="M2 22h90l10-14 16 28 12-22 8 8h180" /></svg>
             <p className="mt-3 max-w-xl text-base sm:text-lg">{site.banner.text}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/san-pham/" className="btn btn-accent uppercase">Khám phá sản phẩm</Link>
