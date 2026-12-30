@@ -29,7 +29,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     <C.Provider value={{ cart, count, ready, add, set, clear: () => setCart({}), toast: setMsg }}>
       {children}
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4 lg:bottom-8">
-        {msg && <p className="pointer-events-auto rounded-xl bg-navy px-5 py-3 text-sm text-white shadow-lg">{msg}</p>}
+        {msg && <p className="drop-in pointer-events-auto rounded-xl bg-navy px-5 py-3 text-sm text-white shadow-lg">{msg}</p>}
       </div>
     </C.Provider>
   );

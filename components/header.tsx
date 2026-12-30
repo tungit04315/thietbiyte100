@@ -50,7 +50,7 @@ export function Header() {
   const drop = (key: string, label: string, panel: React.ReactNode, wide = false) => (
     <div className={wide ? "" : "relative"} onMouseEnter={() => setMenu(key)} onMouseLeave={() => setMenu("")} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(""); }}>
       <button type="button" className="navlink flex items-center gap-1" aria-expanded={menu === key} onClick={() => setMenu(menu === key ? "" : key)}>{label}<Icon n="down" className="size-4" /></button>
-      {menu === key && <div className={`absolute top-full z-50 rounded-b-2xl border border-line bg-white shadow-xl ${wide ? "inset-x-0 mx-auto max-w-[1180px] p-5" : "left-0 w-72 p-2"}`}>{panel}</div>}
+      {menu === key && <div className={`drop-in absolute top-full z-50 rounded-b-2xl border border-line bg-white shadow-xl ${wide ? "inset-x-0 mx-auto max-w-[1180px] p-5" : "left-0 w-72 p-2"}`}>{panel}</div>}
     </div>
   );
 
@@ -75,7 +75,7 @@ export function Header() {
           <a href={tel(site.hotline)} className="hidden shrink-0 text-sm leading-tight xl:block">Tư vấn<span className="block text-lg font-bold text-blue">{site.hotline}</span></a>
           <Link href="/lien-he/" className="btn btn-accent hidden !min-h-11 shrink-0 lg:inline-flex">Nhận tư vấn</Link>
           <Link href="/tai-khoan/" className="iconbtn hidden sm:grid" aria-label="Tài khoản"><Icon n="user" className="size-6" /></Link>
-          <Link href="/gio-hang/" className="iconbtn relative" aria-label={`Giỏ hàng, ${count} sản phẩm`}><Icon n="cart" className="size-6" />{count > 0 && <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-navy">{count}</span>}</Link>
+          <Link href="/gio-hang/" className="iconbtn relative" aria-label={`Giỏ hàng, ${count} sản phẩm`}><Icon n="cart" className="size-6" />{count > 0 && <span key={count} className="pop absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-navy">{count}</span>}</Link>
         </div>
         <div className="wrap pb-3 lg:hidden"><Search id="q-mobile" /></div>
         <nav aria-label="Menu chính" className="relative hidden border-t border-line lg:block">
@@ -93,7 +93,7 @@ export function Header() {
 
       {drawer && (
         <div className="fixed inset-0 z-[60] bg-navy/50 lg:hidden" onClick={() => setDrawer(false)} onKeyDown={(e) => e.key === "Escape" && setDrawer(false)}>
-          <nav role="dialog" aria-modal="true" aria-label="Menu" className="h-full w-[86%] max-w-sm overflow-y-auto bg-white p-4" onClick={(e) => e.stopPropagation()}>
+          <nav role="dialog" aria-modal="true" aria-label="Menu" className="slide-in h-full w-[86%] max-w-sm overflow-y-auto bg-white p-4" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between"><p className="font-bold text-navy">Menu</p><button autoFocus type="button" className="iconbtn" onClick={() => setDrawer(false)} aria-label="Đóng menu"><Icon n="close" /></button></div>
             {[["/", "Trang chủ"], ["/gioi-thieu/", "Giới thiệu"], ["/san-pham/", "Sản phẩm"], ["/khach-mua-si/", "Khách hàng mua sỉ"], ["/tin-tuc/", "Tin tức – Kiến thức y tế"], ["/lien-he/", "Liên hệ"], ["/tai-khoan/", "Tài khoản"]].map(([h, l]) => <Link key={h} href={h} onClick={() => setDrawer(false)} className="block border-b border-line py-3 font-semibold">{l}</Link>)}
             <details className="py-3"><summary className="cursor-pointer font-semibold">Danh mục thiết bị y tế</summary>{categories.map((c) => <Link key={c.slug} href={`/danh-muc/${c.slug}/`} onClick={() => setDrawer(false)} className="block py-2 pl-3">{c.name}</Link>)}</details>

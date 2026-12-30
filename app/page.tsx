@@ -18,7 +18,8 @@ export default function Home() {
         <div className="wrap grid items-center gap-4 py-8 lg:grid-cols-[1fr_1.1fr] lg:py-12">
           <div>
             <h1 className="text-[clamp(1.9rem,4.3vw,3.25rem)] leading-[1.18] font-extrabold text-navy uppercase">{site.banner.title}</h1>
-            <p className="mt-4 max-w-xl text-base sm:text-lg">{site.banner.text}</p>
+            <svg viewBox="0 0 320 40" className="ecg mt-3 h-8 w-64 text-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength={1} d="M2 22h90l10-14 16 28 12-22 8 8h180" /></svg>
+            <p className="mt-3 max-w-xl text-base sm:text-lg">{site.banner.text}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/san-pham/" className="btn btn-accent uppercase">Khám phá sản phẩm</Link>
               <Link href="/khach-mua-si/" className="btn btn-ghost uppercase">Hợp tác mua sỉ</Link>

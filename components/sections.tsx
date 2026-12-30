@@ -6,7 +6,7 @@ import { Zalo } from "./zalo";
 
 export function Categories() {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+    <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
       {categories.map((c) => (
         <Link key={c.slug} href={`/danh-muc/${c.slug}/`} className="card group overflow-hidden">
           <img src={img(c.image)} alt={`${c.name}, ảnh minh họa`} width={600} height={600} loading="lazy" className="aspect-[5/4] w-full bg-[#f3f8fd] object-contain transition-transform duration-300 group-hover:scale-105" />
@@ -31,12 +31,12 @@ export function PostCard({ p, h = "h3" }: { p: Post; h?: "h2" | "h3" }) {
     </article>
   );
 }
-export const LatestPosts = () => <div className="grid gap-5 md:grid-cols-3">{posts.slice(0, 3).map((p) => <PostCard key={p.slug} p={p} />)}</div>;
+export const LatestPosts = () => <div className="reveal grid gap-5 md:grid-cols-3">{posts.slice(0, 3).map((p) => <PostCard key={p.slug} p={p} />)}</div>;
 
 const reasons = [["grid", "Danh mục đa dạng", "Thiết bị đo, dụng cụ y khoa và vật tư tiêu hao trên cùng một nơi."], ["help", "Hỗ trợ chọn sản phẩm", "Nêu nhu cầu, đối tượng sử dụng và ngân sách để được gợi ý."], ["people", "Mua sỉ và mua lẻ", "Đặt từng món cho gia đình hoặc gửi danh sách cần báo giá."], ["chat", "Liên hệ thuận tiện", "Gọi điện, nhắn Zalo, gửi email hoặc điền biểu mẫu."]];
 export function Why() {
   return (
-    <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="reveal grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {reasons.map(([i, t, d]) => <div key={t}><Icon n={i} className="size-10 text-blue" /><h3 className="mt-3 text-lg font-bold text-navy">{t}</h3><p className="mt-1 text-sm">{d}</p></div>)}
     </div>
   );
