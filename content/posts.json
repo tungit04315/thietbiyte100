@@ -1,0 +1,20 @@
+[
+ {"slug":"cach-do-huyet-ap-tai-nha","title":"Cách đo huyết áp tại nhà để có số đo đáng tin cậy","category":"Hướng dẫn sử dụng sản phẩm","date":"2026-12-30","image":"may-do-huyet-ap","excerpt":"Tư thế, thời điểm và vài lỗi thường gặp khiến số đo huyết áp bị sai lệch.","product":"may-do-huyet-ap-bap-tay",
+  "sections":[
+   {"h":"Chuẩn bị trước khi đo","p":["Tránh hút thuốc, uống cà phê hoặc vận động mạnh trong khoảng 30 phút trước khi đo. Đi vệ sinh nếu cần, sau đó ngồi nghỉ yên khoảng 5 phút."]},
+   {"h":"Tư thế đúng","p":["Ngồi tựa lưng, hai bàn chân đặt trên sàn, không bắt chéo chân. Đặt cánh tay trên mặt bàn sao cho vòng bít ngang mức tim.","Quấn vòng bít trực tiếp lên da, đúng cỡ bắp tay. Không nói chuyện trong lúc máy đo."]},
+   {"h":"Ghi lại kết quả","p":["Đo hai lần cách nhau khoảng 1 phút, ghi cả hai kết quả kèm giờ đo và mang sổ theo khi đi khám. Không tự đổi thuốc dựa trên số đo tại nhà."]}],
+  "sources":[["American Heart Association: Home Blood Pressure Monitoring","https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"]]},
+ {"slug":"luu-y-khi-dung-may-do-spo2","title":"Máy đo SpO2 kẹp ngón: những giới hạn cần biết","category":"Kiến thức thiết bị y tế","date":"2026-12-28","image":"may-do-spo2","excerpt":"Số đo trên máy kẹp ngón có thể sai lệch. Đừng chỉ nhìn một con số.","product":"may-do-spo2-kep-ngon",
+  "sections":[
+   {"h":"Điều gì làm số đo sai lệch","p":["Tuần hoàn kém, tay lạnh, da sẫm màu, da dày, hút thuốc hoặc sơn móng tay đều có thể ảnh hưởng đến kết quả."]},
+   {"h":"Cách đo","p":["Làm ấm tay, ngồi yên, giữ bàn tay thấp hơn tim và chờ chỉ số ổn định rồi mới đọc."]},
+   {"h":"Khi nào cần đi khám","p":["Nếu khó thở, môi hoặc đầu ngón tay tím tái, đau ngực hoặc lơ mơ, hãy gọi cấp cứu 115, kể cả khi máy báo số bình thường."]}],
+  "sources":[["FDA: Pulse Oximeter Basics","https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics"]]},
+ {"slug":"chuan-bi-tui-so-cuu-gia-dinh","title":"Chuẩn bị túi sơ cứu cho gia đình","category":"Kinh nghiệm chọn mua dụng cụ y tế","date":"2026-12-26","image":"bang-gac-so-cuu","excerpt":"Những món cơ bản nên có và cách kiểm tra định kỳ.","product":"tui-so-cuu-gia-dinh",
+  "sections":[
+   {"h":"Những món cơ bản","p":["Gạc vô trùng, băng cuộn, băng dán cá nhân, băng keo y tế, nước muối sinh lý, găng tay dùng một lần, kéo, nhíp và nhiệt kế."]},
+   {"h":"Kiểm tra định kỳ","p":["Vài tháng một lần, xem hạn dùng và tình trạng bao bì. Thay ngay món đã mở, rách hoặc hết hạn."]},
+   {"h":"Lưu ý","p":["Túi sơ cứu chỉ giúp xử trí ban đầu. Vết thương sâu, chảy máu không cầm hoặc bỏng rộng cần đến cơ sở y tế."]}],
+  "sources":[]}
+]

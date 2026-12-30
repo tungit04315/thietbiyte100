@@ -1,0 +1,8 @@
+{
+ "huong-dan-mua-hang":{"title":"Hướng dẫn mua hàng","body":["Chọn sản phẩm, thêm vào giỏ, điền thông tin nhận hàng và gửi yêu cầu đặt hàng.","Nhân viên liên hệ xác nhận giá, tình trạng hàng và phí giao trước khi chốt đơn. Website chưa thu tiền trực tuyến."]},
+ "giao-hang":{"title":"Chính sách giao hàng","body":[]},
+ "thanh-toan":{"title":"Chính sách thanh toán","body":[]},
+ "doi-tra":{"title":"Chính sách đổi trả","body":[]},
+ "bao-hanh":{"title":"Chính sách bảo hành","body":[]},
+ "bao-mat":{"title":"Chính sách bảo mật","body":[]}
+}

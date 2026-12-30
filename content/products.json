@@ -1,0 +1,521 @@
+[
+ {
+  "slug": "may-do-huyet-ap-bap-tay",
+  "name": "Máy đo huyết áp bắp tay",
+  "code": "DEMO-HA01",
+  "brand": "Thương hiệu mẫu A",
+  "category": "may-do-huyet-ap",
+  "type": "Thiết bị đo",
+  "needs": [
+   "Gia đình",
+   "Phòng khám"
+  ],
+  "price": 650000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat",
+   "banchay"
+  ],
+  "addedAt": "2026-12-01",
+  "images": [
+   "/images/may-do-huyet-ap-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm máy đo huyết áp bắp tay. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-HA01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "may-do-duong-huyet-kem-que",
+  "name": "Bộ máy đo đường huyết kèm que thử",
+  "code": "DEMO-DH01",
+  "brand": "Thương hiệu mẫu B",
+  "category": "may-do-duong-huyet",
+  "type": "Thiết bị đo",
+  "needs": [
+   "Gia đình"
+  ],
+  "price": 420000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat",
+   "banchay"
+  ],
+  "addedAt": "2026-12-02",
+  "images": [
+   "/images/may-do-duong-huyet-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm bộ máy đo đường huyết kèm que thử. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-DH01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "nhiet-ke-dien-tu",
+  "name": "Nhiệt kế điện tử đầu mềm",
+  "code": "DEMO-NK01",
+  "brand": "Thương hiệu mẫu A",
+  "category": "nhiet-ke-y-te",
+  "type": "Thiết bị đo",
+  "needs": [
+   "Gia đình"
+  ],
+  "price": 80000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "moi",
+   "banchay"
+  ],
+  "addedAt": "2026-12-03",
+  "images": [
+   "/images/nhiet-ke-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm nhiệt kế điện tử đầu mềm. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-NK01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "may-do-spo2-kep-ngon",
+  "name": "Máy đo SpO2 kẹp ngón",
+  "code": "DEMO-SP01",
+  "brand": "Thương hiệu mẫu C",
+  "category": "may-do-spo2",
+  "type": "Thiết bị đo",
+  "needs": [
+   "Gia đình",
+   "Phòng khám"
+  ],
+  "price": 290000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat",
+   "moi"
+  ],
+  "addedAt": "2026-12-04",
+  "images": [
+   "/images/may-do-spo2-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm máy đo spo2 kẹp ngón. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-SP01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "may-xong-khi-dung",
+  "name": "Máy xông khí dung nén khí",
+  "code": "DEMO-HH01",
+  "brand": "Thương hiệu mẫu B",
+  "category": "cham-soc-ho-hap",
+  "type": "Thiết bị chăm sóc",
+  "needs": [
+   "Gia đình",
+   "Phòng khám"
+  ],
+  "price": 560000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat",
+   "khuyenmai"
+  ],
+  "addedAt": "2026-12-05",
+  "images": [
+   "/images/may-xong-khi-dung-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm máy xông khí dung nén khí. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-HH01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "ong-nghe-hai-mat",
+  "name": "Ống nghe y tế hai mặt",
+  "code": "DEMO-YK01",
+  "brand": "Thương hiệu mẫu C",
+  "category": "dung-cu-y-khoa",
+  "type": "Dụng cụ",
+  "needs": [
+   "Phòng khám"
+  ],
+  "price": 350000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat",
+   "moi"
+  ],
+  "addedAt": "2026-12-06",
+  "images": [
+   "/images/ong-nghe-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm ống nghe y tế hai mặt. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-YK01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "bom-kim-tiem-dung-mot-lan",
+  "name": "Bơm kim tiêm dùng một lần (hộp)",
+  "code": "DEMO-VT01",
+  "brand": "Thương hiệu mẫu A",
+  "category": "vat-tu-y-te",
+  "type": "Vật tư",
+  "needs": [
+   "Phòng khám",
+   "Mua số lượng"
+  ],
+  "price": 95000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "banchay"
+  ],
+  "addedAt": "2026-12-07",
+  "images": [
+   "/images/bom-kim-tiem-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm bơm kim tiêm dùng một lần (hộp). Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-VT01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "gang-tay-khau-trang-hop",
+  "name": "Găng tay y tế không bột (hộp)",
+  "code": "DEMO-GT01",
+  "brand": "Thương hiệu mẫu B",
+  "category": "gang-tay-khau-trang",
+  "type": "Vật tư",
+  "needs": [
+   "Phòng khám",
+   "Mua số lượng",
+   "Gia đình"
+  ],
+  "price": 85000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "banchay",
+   "khuyenmai"
+  ],
+  "addedAt": "2026-12-08",
+  "images": [
+   "/images/gang-tay-khau-trang-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm găng tay y tế không bột (hộp). Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-GT01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "tui-so-cuu-gia-dinh",
+  "name": "Túi sơ cứu kèm băng gạc",
+  "code": "DEMO-SC01",
+  "brand": "Thương hiệu mẫu C",
+  "category": "bang-gac-so-cuu",
+  "type": "Vật tư",
+  "needs": [
+   "Gia đình"
+  ],
+  "price": 240000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "moi",
+   "khuyenmai"
+  ],
+  "addedAt": "2026-12-09",
+  "images": [
+   "/images/bang-gac-so-cuu-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm túi sơ cứu kèm băng gạc. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-SC01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "xe-lan-gap-gon",
+  "name": "Xe lăn tay gấp gọn",
+  "code": "DEMO-XL01",
+  "brand": "Thương hiệu mẫu A",
+  "category": "xe-lan-thiet-bi-ho-tro",
+  "type": "Thiết bị hỗ trợ",
+  "needs": [
+   "Người cao tuổi",
+   "Gia đình"
+  ],
+  "price": 2100000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "noibat"
+  ],
+  "addedAt": "2026-12-10",
+  "images": [
+   "/images/xe-lan-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm xe lăn tay gấp gọn. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-XL01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "den-kham-chan-dung",
+  "name": "Đèn khám chân đứng",
+  "code": "DEMO-PK01",
+  "brand": "Thương hiệu mẫu B",
+  "category": "thiet-bi-phong-kham",
+  "type": "Thiết bị phòng khám",
+  "needs": [
+   "Phòng khám"
+  ],
+  "price": 890000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "moi"
+  ],
+  "addedAt": "2026-12-11",
+  "images": [
+   "/images/den-kham-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm đèn khám chân đứng. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-PK01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ },
+ {
+  "slug": "can-suc-khoe-dien-tu",
+  "name": "Cân sức khỏe điện tử",
+  "code": "DEMO-TN01",
+  "brand": "Thương hiệu mẫu C",
+  "category": "cham-soc-suc-khoe-tai-nha",
+  "type": "Thiết bị chăm sóc",
+  "needs": [
+   "Gia đình"
+  ],
+  "price": 320000,
+  "demo": true,
+  "inStock": null,
+  "flags": [
+   "khuyenmai"
+  ],
+  "addedAt": "2026-12-12",
+  "images": [
+   "/images/can-suc-khoe-minh-hoa.webp"
+  ],
+  "description": "Nội dung mẫu cho sản phẩm cân sức khỏe điện tử. Thay bằng mô tả thực tế: công dụng theo nhãn, đối tượng sử dụng và thành phần trong hộp.",
+  "specs": [
+   [
+    "Mã sản phẩm",
+    "DEMO-TN01"
+   ],
+   [
+    "Xuất xứ",
+    "Cần cập nhật"
+   ],
+   [
+    "Số đăng ký lưu hành / công bố",
+    "Cần cập nhật"
+   ],
+   [
+    "Quy cách đóng gói",
+    "Cần cập nhật"
+   ]
+  ],
+  "usage": "Đọc kỹ hướng dẫn sử dụng kèm theo sản phẩm của nhà sản xuất. Hỏi nhân viên y tế nếu chưa rõ cách dùng.",
+  "warranty": "Chính sách bảo hành của mặt hàng này đang được cập nhật."
+ }
+]

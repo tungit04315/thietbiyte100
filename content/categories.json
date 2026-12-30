@@ -1,0 +1,14 @@
+[
+  {"slug":"may-do-huyet-ap","name":"Máy đo huyết áp","short":"Theo dõi huyết áp tại nhà và phòng khám.","group":"Thiết bị y tế","image":"may-do-huyet-ap","order":1,"visible":true},
+  {"slug":"may-do-duong-huyet","name":"Máy đo đường huyết","short":"Máy đo, que thử và kim lấy máu.","group":"Thiết bị y tế","image":"may-do-duong-huyet","order":2,"visible":true},
+  {"slug":"nhiet-ke-y-te","name":"Nhiệt kế y tế","short":"Nhiệt kế điện tử và hồng ngoại.","group":"Thiết bị y tế","image":"nhiet-ke","order":3,"visible":true},
+  {"slug":"may-do-spo2","name":"Máy đo nồng độ oxy SpO2","short":"Máy kẹp ngón đo SpO2 và nhịp mạch.","group":"Thiết bị y tế","image":"may-do-spo2","order":4,"visible":true},
+  {"slug":"cham-soc-ho-hap","name":"Thiết bị chăm sóc hô hấp","short":"Máy xông khí dung và phụ kiện.","group":"Thiết bị chăm sóc sức khỏe","image":"may-xong-khi-dung","order":5,"visible":true},
+  {"slug":"dung-cu-y-khoa","name":"Dụng cụ y khoa","short":"Ống nghe và dụng cụ thăm khám.","group":"Dụng cụ y khoa","image":"ong-nghe","order":6,"visible":true},
+  {"slug":"vat-tu-y-te","name":"Vật tư y tế tiêu hao","short":"Bơm kim tiêm, dung dịch và vật tư dùng một lần.","group":"Vật tư y tế","image":"bom-kim-tiem","order":7,"visible":true},
+  {"slug":"gang-tay-khau-trang","name":"Găng tay và khẩu trang y tế","short":"Đóng hộp, thuận tiện mua số lượng.","group":"Vật tư y tế","image":"gang-tay-khau-trang","order":8,"visible":true},
+  {"slug":"bang-gac-so-cuu","name":"Băng gạc và dụng cụ sơ cứu","short":"Băng, gạc và túi sơ cứu.","group":"Vật tư y tế","image":"bang-gac-so-cuu","order":9,"visible":true},
+  {"slug":"xe-lan-thiet-bi-ho-tro","name":"Giường bệnh, xe lăn, thiết bị hỗ trợ","short":"Hỗ trợ di chuyển và chăm sóc người bệnh.","group":"Thiết bị chăm sóc sức khỏe","image":"xe-lan","order":10,"visible":true},
+  {"slug":"thiet-bi-phong-kham","name":"Thiết bị y tế phòng khám","short":"Đèn khám và thiết bị cho phòng khám.","group":"Thiết bị y tế","image":"den-kham","order":11,"visible":true},
+  {"slug":"cham-soc-suc-khoe-tai-nha","name":"Chăm sóc sức khỏe tại nhà","short":"Cân sức khỏe và thiết bị gia đình.","group":"Thiết bị chăm sóc sức khỏe","image":"can-suc-khoe","order":12,"visible":true}
+]
