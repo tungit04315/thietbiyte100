@@ -67,14 +67,15 @@ export function Header() {
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
+        <div aria-hidden="true" className="h-1 bg-[linear-gradient(90deg,var(--color-blue)_50%,var(--color-accent)_50%)]" />
         <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
           <button type="button" className="iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu"><Icon n="menu" className="size-6" /></button>
           <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} /></div>
           <div className="hidden flex-1 lg:block"><Search id="q-desk" /></div>
           <a href={tel(site.hotline)} className="hidden shrink-0 text-sm leading-tight xl:block">Tư vấn<span className="block text-lg font-bold text-blue">{site.hotline}</span></a>
-          <Link href="/lien-he/" className="btn btn-primary hidden !min-h-11 shrink-0 lg:inline-flex">Nhận tư vấn</Link>
+          <Link href="/lien-he/" className="btn btn-accent hidden !min-h-11 shrink-0 lg:inline-flex">Nhận tư vấn</Link>
           <Link href="/tai-khoan/" className="iconbtn hidden sm:grid" aria-label="Tài khoản"><Icon n="user" className="size-6" /></Link>
-          <Link href="/gio-hang/" className="iconbtn relative" aria-label={`Giỏ hàng, ${count} sản phẩm`}><Icon n="cart" className="size-6" />{count > 0 && <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-blue px-1 text-xs font-bold text-white">{count}</span>}</Link>
+          <Link href="/gio-hang/" className="iconbtn relative" aria-label={`Giỏ hàng, ${count} sản phẩm`}><Icon n="cart" className="size-6" />{count > 0 && <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-navy">{count}</span>}</Link>
         </div>
         <div className="wrap pb-3 lg:hidden"><Search id="q-mobile" /></div>
         <nav aria-label="Menu chính" className="relative hidden border-t border-line lg:block">

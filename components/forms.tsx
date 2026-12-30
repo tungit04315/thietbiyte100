@@ -66,7 +66,7 @@ function Result({ st, okText }: { st: State; okText: string }) {
 }
 
 const Trap = () => <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />;
-const Submit = ({ st, label }: { st: State; label: string }) => <button className="btn btn-primary w-full" disabled={st.s === "sending"}>{st.s === "sending" ? "Đang gửi…" : label}</button>;
+const Submit = ({ st, label }: { st: State; label: string }) => <button className="btn btn-accent w-full" disabled={st.s === "sending"}>{st.s === "sending" ? "Đang gửi…" : label}</button>;
 
 export function QuoteForm() {
   const sp = useSearchParams();

@@ -67,14 +67,14 @@ export function BuyBox({ p }: { p: Product }) {
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <button type="button" className="btn btn-ghost" onClick={() => add(p.slug, qty)}>Thêm vào giỏ hàng</button>
-        <button type="button" className="btn btn-primary" onClick={buy}>Mua ngay</button>
+        <button type="button" className="btn btn-accent" onClick={buy}>Mua ngay</button>
         <Zalo className="btn btn-ghost">Zalo tư vấn</Zalo>
         <Link className="btn btn-ghost" href={`/khach-mua-si/?sp=${p.slug}#bao-gia`}>Liên hệ báo giá sỉ</Link>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-white p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
         <a href={tel(site.hotline)} className="btn btn-ghost btn-sm shrink-0">Gọi</a>
         <button type="button" className="btn btn-ghost btn-sm flex-1" onClick={() => add(p.slug, qty)}>Thêm giỏ</button>
-        <button type="button" className="btn btn-primary btn-sm flex-1" onClick={buy}>Mua ngay</button>
+        <button type="button" className="btn btn-accent btn-sm flex-1" onClick={buy}>Mua ngay</button>
       </div>
     </>
   );

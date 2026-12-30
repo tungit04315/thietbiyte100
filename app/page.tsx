@@ -14,13 +14,13 @@ const partners = ["Nhà thuốc", "Phòng khám", "Cửa hàng thiết bị y t�
 export default function Home() {
   return (
     <>
-      <section className="bg-gradient-to-br from-pale via-pale to-white">
+      <section className="bg-[radial-gradient(ellipse_60%_80%_at_85%_40%,#ffe3ad,transparent_70%),linear-gradient(135deg,var(--color-pale),#fff)]">
         <div className="wrap grid items-center gap-4 py-8 lg:grid-cols-[1fr_1.1fr] lg:py-12">
           <div>
             <h1 className="text-[clamp(1.9rem,4.3vw,3.25rem)] leading-[1.18] font-extrabold text-navy uppercase">{site.banner.title}</h1>
             <p className="mt-4 max-w-xl text-base sm:text-lg">{site.banner.text}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/san-pham/" className="btn btn-primary uppercase">Khám phá sản phẩm</Link>
+              <Link href="/san-pham/" className="btn btn-accent uppercase">Khám phá sản phẩm</Link>
               <Link href="/khach-mua-si/" className="btn btn-ghost uppercase">Hợp tác mua sỉ</Link>
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function Home() {
             <h2 className="h2">Giải pháp cung ứng thiết bị y tế cho đối tác</h2>
             <p className="mt-4">Chúng tôi hướng tới phục vụ khách hàng cá nhân và đối tác kinh doanh, với nhu cầu mua lẻ và đặt hàng số lượng lớn.</p>
             <ul className="mt-6 grid grid-cols-2 gap-x-4">{partners.map((p) => <li key={p} className="border-b border-blue/20 py-3 font-semibold text-navy">{p}</li>)}</ul>
-            <a href="#bao-gia" className="btn btn-primary mt-7 uppercase">Đăng ký nhận báo giá sỉ</a>
+            <a href="#bao-gia" className="btn btn-accent mt-7 uppercase">Đăng ký nhận báo giá sỉ</a>
           </div>
           <div id="bao-gia"><Suspense><QuoteForm /></Suspense></div>
         </div>

@@ -9,6 +9,9 @@
   --color-mist: #f5f8fc;
   --color-line: #dbe7f3;
   --color-sky: #9fe3f0;
+  --color-accent: #ffa51f;
+  --color-accent-dark: #f29100;
+  --color-accent-soft: #fff3dc;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
@@ -27,6 +30,9 @@
   .btn-sm { min-height: 2.6rem; padding: .35rem .8rem; font-size: .875rem; }
   .btn-primary { background: var(--color-blue); color: #fff; }
   .btn-primary:hover { background: #1158b3; }
+  /* Cam vàng chỉ dùng cho CTA chính. Chữ navy để đủ tương phản. */
+  .btn-accent { background: var(--color-accent); color: var(--color-navy); }
+  .btn-accent:hover { background: var(--color-accent-dark); }
   .btn-ghost { background: #fff; color: var(--color-blue); border-color: #b5d0f0; }
   .btn-ghost:hover { border-color: var(--color-blue); background: var(--color-pale); }
   .card { background: #fff; border: 1px solid var(--color-line); border-radius: 1.1rem; transition: box-shadow .2s, translate .2s; }
@@ -36,10 +42,11 @@
   .iconbtn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: var(--color-navy); flex-shrink: 0; }
   .iconbtn:hover { background: var(--color-pale); }
   .navlink { display: block; padding: .8rem .25rem; font-weight: 600; color: var(--color-navy); border-bottom: 3px solid transparent; }
-  .navlink:hover, .navlink[aria-current="page"] { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+  .navlink:hover, .navlink[aria-current="page"] { color: var(--color-blue); border-bottom-color: var(--color-accent); }
   .tab { display: flex; min-height: 3.5rem; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; }
   .rail { display: flex; overflow-x: auto; scrollbar-width: none; }
   .h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; color: var(--color-navy); }
+  .h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .4rem; border-radius: 4px; background: var(--color-accent); }
   .h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; color: var(--color-navy); }
 }
 

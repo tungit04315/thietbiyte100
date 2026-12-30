@@ -49,7 +49,7 @@ export function ContactCta() {
         <h2 className="mx-auto max-w-2xl text-2xl font-extrabold sm:text-3xl">Bạn đang cần tìm thiết bị y tế phù hợp?</h2>
         <p className="mt-3">Liên hệ với chúng tôi để được hỗ trợ thông tin sản phẩm và nhu cầu đặt hàng.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={tel(site.hotline)} className="btn gap-2 bg-white text-navy"><Icon n="phone" />Gọi ngay {site.hotline}</a>
+          <a href={tel(site.hotline)} className="btn btn-accent gap-2"><Icon n="phone" />Gọi ngay {site.hotline}</a>
           <Zalo className="btn border-white/60 text-white hover:bg-white/10">Nhắn Zalo</Zalo>
         </div>
       </div>
