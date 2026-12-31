@@ -5,6 +5,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
 export default {
+  serverExternalPackages: ["better-sqlite3"],
+  experimental: { serverActions: { bodySizeLimit: "16mb" } },
   trailingSlash: true,
   poweredByHeader: false,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
