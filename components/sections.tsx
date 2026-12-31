@@ -11,7 +11,7 @@ export async function Categories() {
     <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
       {categories.map((c) => (
         <Link key={c.slug} href={`/danh-muc/${c.slug}/`} className="card group overflow-hidden">
-          <img src={c.image} alt={`${c.name}, ảnh minh họa`} width={600} height={600} loading="lazy" className="aspect-[5/4] w-full bg-[#f3f8fd] object-contain transition-transform duration-300 group-hover:scale-105" />
+          <img src={c.image} alt={`${c.name}, ảnh minh họa`} width={600} height={600} loading="lazy" className="aspect-square w-full bg-[#f3f8fd] object-cover transition-transform duration-300 group-hover:scale-105" />
           <span className="relative block border-t border-line bg-white p-3 sm:p-4"><h3 className="text-sm font-bold text-navy sm:text-base">{c.name}</h3><span className="mt-1 block text-xs text-ink/70 sm:text-sm">{c.short}</span></span>
         </Link>
       ))}
