@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { meta, site, siteUrl } from "@/lib/data";
+import { meta, siteUrl } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
 import { ContactCta, PageHead, Why } from "@/components/sections";
 import { Crumbs } from "@/components/ui";
 
@@ -7,7 +8,8 @@ export const metadata = meta("Giới thiệu doanh nghiệp dụng cụ, thiết
 
 const steps = [["Nêu nhu cầu", "Cho biết người dùng, nơi sử dụng, số lượng và ngân sách dự kiến."], ["Nhận thông tin", "Được gợi ý sản phẩm kèm thông số và giá để so sánh."], ["Xác nhận đơn", "Nhân viên xác nhận giá, tình trạng hàng và cách giao trước khi chốt."], ["Hỗ trợ sau mua", "Liên hệ lại khi cần hỏi cách dùng hoặc gặp vấn đề với sản phẩm."]];
 
-export default function Page() {
+export default async function Page() {
+  const { site } = await getShopData();
   return (
     <>
       <Crumbs base={siteUrl} items={[["Giới thiệu"]]} />

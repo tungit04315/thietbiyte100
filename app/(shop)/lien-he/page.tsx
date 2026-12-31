@@ -1,4 +1,5 @@
-import { meta, site, siteUrl } from "@/lib/data";
+import { meta, siteUrl } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
 import { ContactForm } from "@/components/forms";
 import { PageHead } from "@/components/sections";
 import { Crumbs, Icon } from "@/components/ui";
@@ -7,7 +8,8 @@ import { tel } from "@/lib/format";
 
 export const metadata = meta("Liên hệ tư vấn và đặt hàng thiết bị y tế", "Hotline, Zalo, email và địa chỉ để được tư vấn thiết bị, dụng cụ và vật tư y tế.", "/lien-he/");
 
-export default function Page() {
+export default async function Page() {
+  const { site } = await getShopData();
   return (
     <>
       <Crumbs base={siteUrl} items={[["Liên hệ"]]} />

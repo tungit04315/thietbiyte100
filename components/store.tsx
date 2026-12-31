@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { products } from "@/lib/data";
+import { useShop } from "./shop-data";
 import { Popup, type Notice } from "./popup";
 
 type Cart = Record<string, number>;
@@ -9,6 +9,7 @@ const C = createContext<Ctx | null>(null);
 export const useStore = () => useContext(C)!;
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const { products } = useShop();
   const [cart, setCart] = useState<Cart>({});
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -30,7 +31,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCart((c) => ({ ...c, [slug]: Math.min(9999, (c[slug] || 0) + qty) }));
     if (!silent) notify("Đã thêm vào giỏ hàng", `${products.find((p) => p.slug === slug)?.name ?? "Sản phẩm"} × ${qty}`);
   };
-  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  // Không đếm sản phẩm đã bị ẩn hoặc xóa trong CMS.
+  const count = Object.entries(cart).reduce((a, [s, n]) => (products.some((p) => p.slug === s) ? a + n : a), 0);
 
   return (
     <C.Provider value={{ cart, count, ready, add, set, clear: () => setCart({}), notify }}>

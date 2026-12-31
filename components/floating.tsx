@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import site from "@/content/site.json";
+import { useShop } from "./shop-data";
 import { tel } from "@/lib/format";
 import { Icon } from "./ui";
 import { Zalo } from "./zalo";
 import { useStore } from "./store";
 
 export function Floating() {
+  const { site } = useShop();
   const [top, setTop] = useState(false);
   const { count } = useStore();
   const path = usePathname();

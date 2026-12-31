@@ -4,12 +4,17 @@ import Link from "next/link";
 import Script from "next/script";
 import "../fonts.css";
 import "../globals.css";
-import { categories, site, siteUrl } from "@/lib/data";
+import { siteUrl } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
+import { ShopProvider } from "@/components/shop-data";
 import { tel } from "@/lib/format";
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
 import { Floating } from "@/components/floating";
 import { JsonLd, Logo } from "@/components/ui";
+
+// Nội dung lấy từ CMS nên luôn render theo từng lượt truy cập.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,13 +27,16 @@ const cols: [string, [string, string][]][] = [
   ["Hỗ trợ khách hàng", [["Hướng dẫn mua hàng", "huong-dan-mua-hang"], ["Chính sách giao hàng", "giao-hang"], ["Chính sách thanh toán", "thanh-toan"], ["Chính sách đổi trả", "doi-tra"], ["Chính sách bảo hành", "bao-hanh"], ["Chính sách bảo mật", "bao-mat"]].map(([l, s]) => [l, `/chinh-sach/${s}/`])],
 ];
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const data = await getShopData();
+  const { site, categories } = data;
   const ga = process.env.NEXT_PUBLIC_GA_ID;
   const footerCols = cols.map(([t, links]) => [t, links.filter(([, h]) => !h.startsWith("/danh-muc/") || categories.some((c) => h.includes(c.slug)))] as const);
   return (
     <html lang="vi" data-scroll-behavior="smooth">
       <body className="pb-16 lg:pb-0">
         <a href="#noi-dung" className="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Bỏ qua menu</a>
+        <ShopProvider data={data}>
         <StoreProvider>
           <ScrollFx />
           <Header />
@@ -45,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
           <Floating />
         </StoreProvider>
+        </ShopProvider>
         <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.displayName, url: siteUrl, inLanguage: "vi", potentialAction: { "@type": "SearchAction", target: `${siteUrl}/san-pham/?q={q}`, "query-input": "required name=q" } }} />
         {site.name && <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: siteUrl, email: site.email, telephone: site.hotline.replace(/\./g, ""), address: { "@type": "PostalAddress", streetAddress: "Hiệp Thành 13, Phường Tân Thới Hiệp", addressLocality: "TP. Hồ Chí Minh", addressCountry: "VN" } }} />}
         {ga && /^G-[A-Z0-9]+$/.test(ga) && (<><Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" /><Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`}</Script></>)}

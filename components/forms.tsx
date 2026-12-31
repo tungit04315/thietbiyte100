@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { categories, products, site } from "@/lib/data";
+import { useShop } from "./shop-data";
 import { tel, vnd } from "@/lib/format";
 import { useStore } from "./store";
 
@@ -61,6 +61,7 @@ function Field({ name, st, req, area, type = "text", auto }: { name: string; st:
 }
 
 function Result({ st, okText }: { st: State; okText: string }) {
+  const { site } = useShop();
   if (st.s === "ok") return <p role="status" className="rounded-xl bg-green-50 p-4 text-green-900">{okText}</p>;
   if (st.s !== "fail") return null;
   return (
@@ -76,6 +77,7 @@ const Trap = () => <input name="website" tabIndex={-1} autoComplete="off" aria-h
 const Submit = ({ st, label }: { st: State; label: string }) => <button className="btn btn-accent w-full" disabled={st.s === "sending"}>{st.s === "sending" ? "Đang gửi…" : label}</button>;
 
 export function QuoteForm() {
+  const { categories, products } = useShop();
   const sp = useSearchParams();
   const [picked, setPicked] = useState<Record<string, number>>({});
   useEffect(() => { const s = sp.get("sp"); if (s && products.some((p) => p.slug === s)) setPicked((v) => ({ ...v, [s]: v[s] || 10 })); }, [sp]);
@@ -116,6 +118,7 @@ export function ContactForm() {
 }
 
 export function CartView() {
+  const { products } = useShop();
   const { cart, set, clear, ready } = useStore();
   const lines = Object.entries(cart).map(([s, n]) => ({ p: products.find((p) => p.slug === s)!, n })).filter((l) => l.p);
   const total = lines.reduce((a, l) => a + l.p.price * l.n, 0);

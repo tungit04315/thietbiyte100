@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { categories, img, posts, site, type Post } from "@/lib/data";
+import { img, posts, type Post } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
 import { tel, viDate } from "@/lib/format";
 import { Icon } from "./ui";
 import { Zalo } from "./zalo";
 
-export function Categories() {
+export async function Categories() {
+  const { categories } = await getShopData();
   return (
     <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
       {categories.map((c) => (
         <Link key={c.slug} href={`/danh-muc/${c.slug}/`} className="card group overflow-hidden">
-          <img src={img(c.image)} alt={`${c.name}, ảnh minh họa`} width={600} height={600} loading="lazy" className="aspect-[5/4] w-full bg-[#f3f8fd] object-contain transition-transform duration-300 group-hover:scale-105" />
+          <img src={c.image} alt={`${c.name}, ảnh minh họa`} width={600} height={600} loading="lazy" className="aspect-[5/4] w-full bg-[#f3f8fd] object-contain transition-transform duration-300 group-hover:scale-105" />
           <span className="relative block border-t border-line bg-white p-3 sm:p-4"><h3 className="text-sm font-bold text-navy sm:text-base">{c.name}</h3><span className="mt-1 block text-xs text-ink/70 sm:text-sm">{c.short}</span></span>
         </Link>
       ))}
@@ -42,7 +44,8 @@ export function Why() {
   );
 }
 
-export function ContactCta() {
+export async function ContactCta() {
+  const { site } = await getShopData();
   return (
     <section className="wrap py-14">
       <div className="rounded-3xl bg-gradient-to-br from-blue to-[#0f4a96] px-6 py-12 text-center text-white">

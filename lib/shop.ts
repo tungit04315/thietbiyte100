@@ -1,0 +1,85 @@
+// Dữ liệu trang bán hàng: đọc từ CMS (Firestore), phần CMS chưa quản lý thì lấy từ content/*.json.
+import "server-only";
+import { cache } from "react";
+import { connection } from "next/server";
+import { getDb } from "@cms/lib/db";
+import { pullDb } from "@cms/lib/sync";
+import { companyDefaults, getCompany, phoneList, safeUrl } from "@cms/lib/settings";
+import { getHomeBanners } from "@cms/lib/banners";
+import { getCategories, listProducts } from "@cms/lib/queries";
+import { listActivePages, pageBodyHtml } from "@cms/lib/pages";
+import categoriesJson from "@/content/categories.json";
+import productsJson from "@/content/products.json";
+import { site, type Category, type Product, type ShopData, type Slide } from "./data";
+
+function contact() {
+  // Chỉ dùng giá trị quản trị đã lưu và khác giá trị giữ chỗ (0900.000.000, admin@example.com…).
+  const saved = getCompany(), blank = companyDefaults();
+  const pick = (k: "name" | "email" | "address" | "hotline" | "zalo") => (saved[k] && saved[k] !== blank[k] ? saved[k].trim() : "");
+  const zalo = pick("zalo");
+  const zaloUrl = /^https?:/i.test(zalo) ? safeUrl(zalo) : "";
+  const name = pick("name") || site.name;
+  return {
+    ...site,
+    name,
+    displayName: name || site.namePlaceholder,
+    email: pick("email") || site.email,
+    address: pick("address") || site.address,
+    hotline: phoneList(pick("hotline"))[0]?.display || site.hotline,
+    zalo: zalo && !zaloUrl ? zalo : site.zalo,
+    zaloUrl: zaloUrl || site.zaloUrl,
+  };
+}
+
+export const getShopData = cache(async (): Promise<ShopData> => {
+  await connection(); // luôn đọc mới theo từng lượt truy cập, không đóng băng lúc build
+  try { await pullDb(); } catch (e) { console.error("[CMS] Không tải được dữ liệu từ Firestore.", e); }
+
+  const all = getCategories();
+  const byId = new Map(all.map((c) => [c.id, c]));
+  // Trang bán hàng hiển thị một cấp: danh mục con được gộp vào danh mục gốc.
+  const rootOf = (id: number) => { let c = byId.get(id); for (let i = 0; c?.parent_id != null && i < 5; i++) c = byId.get(c.parent_id); return c; };
+  const roots = all.filter((c) => c.parent_id == null && c.active);
+  const visible = new Set(roots.map((c) => c.slug));
+
+  const products: Product[] = listProducts({ perPage: 10000 }).items.flatMap((p) => {
+    const category = rootOf(p.category_id)?.slug;
+    if (!category || !visible.has(category)) return [];
+    const base = productsJson.find((x) => x.slug === p.slug);
+    const flags = [p.featured && "noibat", p.bestseller && "banchay", p.is_new && "moi", p.discountPercent > 0 && "khuyenmai"].filter(Boolean) as string[];
+    const description = p.description || base?.description || "";
+    return [{
+      slug: p.slug,
+      name: p.name,
+      code: p.code || base?.code || p.variants[0]?.sku || "",
+      brand: p.brand_name,
+      category,
+      type: p.short_desc || base?.type || p.category_name,
+      needs: base?.needs ?? [],
+      price: p.price,
+      demo: !!base?.demo && base.price === p.price,
+      inStock: p.inStock ? true : base ? base.inStock : null,
+      flags,
+      addedAt: base?.addedAt ?? p.created_at,
+      images: p.images.length ? p.images : base?.images ?? ["/images/og-thiet-bi-y-te.jpg"],
+      description,
+      descriptionHtml: pageBodyHtml(description),
+      specs: p.specs.length ? p.specs : (base?.specs as [string, string][] | undefined) ?? [],
+      usage: base?.usage ?? "",
+      warranty: base && p.warranty === "Theo nhà sản xuất" ? base.warranty : p.warranty,
+    }];
+  });
+
+  const categories: Category[] = roots.map((c) => {
+    const base = categoriesJson.find((x) => x.slug === c.slug);
+    const image = base ? `/images/${base.image}-minh-hoa.webp` : products.find((p) => p.category === c.slug)?.images[0] ?? "/images/og-thiet-bi-y-te.jpg";
+    return { slug: c.slug, name: c.name, short: c.description, group: base?.group ?? "Sản phẩm khác", image };
+  });
+
+  const slides: Slide[] = getHomeBanners().slides.map((b) => ({ image: b.image || site.banner.image, alt: b.title, link: safeUrl(b.link) }));
+
+  const policies = Object.fromEntries(listActivePages().map((p) => [p.slug, { title: p.title, html: pageBodyHtml(p.content) }]));
+
+  getDb();
+  return { site: contact(), categories, products, slides, policies };
+});
