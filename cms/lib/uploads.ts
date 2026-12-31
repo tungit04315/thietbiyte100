@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { UPLOAD_DIR } from "./db";
 import { findUsages, forgetMedia, recordMedia } from "./media";
 
@@ -22,13 +23,24 @@ function sniff(buf: Buffer): string | null {
   return null;
 }
 
+/** Đổi mọi ảnh sang WebP, cạnh dài tối đa 1600px, cố giữ dưới 900KB để sau này lưu vừa một tài liệu Firestore. */
+async function toWebp(input: Buffer): Promise<Buffer> {
+  let out = input;
+  for (const [size, quality] of [[1600, 80], [1200, 70], [900, 60]]) {
+    out = await sharp(input, { animated: true }).rotate().resize({ width: size, height: size, fit: "inside", withoutEnlargement: true }).webp({ quality }).toBuffer();
+    if (out.length <= 900 * 1024) return out;
+  }
+  throw new Error("Ảnh quá lớn");
+}
+
 export async function saveImage(file: File, opts?: { folder?: string }): Promise<{ url?: string; error?: string }> {
   if (!file || file.size === 0) return {};
   if (file.size > MAX_UPLOAD_BYTES) return { error: `Ảnh "${file.name}" vượt quá 5MB.` };
-  const buf = Buffer.from(await file.arrayBuffer());
-  const ext = sniff(buf);
-  if (!ext) return { error: `"${file.name}" không phải ảnh JPG, PNG, WEBP, GIF hoặc AVIF hợp lệ.` };
-  const name = `${crypto.randomBytes(12).toString("hex")}.${ext}`;
+  const raw = Buffer.from(await file.arrayBuffer());
+  if (!sniff(raw)) return { error: `"${file.name}" không phải ảnh JPG, PNG, WEBP, GIF hoặc AVIF hợp lệ.` };
+  let buf: Buffer;
+  try { buf = await toWebp(raw); } catch { return { error: `Không xử lý được ảnh "${file.name}".` }; }
+  const name = `${crypto.randomBytes(12).toString("hex")}.webp`;
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
   await fs.writeFile(path.join(UPLOAD_DIR, name), buf);
   try { recordMedia(name, file.name, buf.length, opts?.folder); } catch { /* ảnh vẫn dùng được dù chưa ghi vào kho */ }
