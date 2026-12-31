@@ -1,5 +1,7 @@
 // Kiểu dữ liệu và phần nội dung tĩnh. Sản phẩm, danh mục, banner… lấy từ CMS: xem lib/shop.ts.
 import type { Metadata } from "next";
+import type { SocialCfg } from "@cms/lib/settings";
+import type { FxItem } from "@cms/lib/social-shared";
 import siteJson from "@/content/site.json";
 import postsJson from "@/content/posts.json";
 
@@ -13,7 +15,8 @@ export type Product = {
   description: string; descriptionHtml: string; specs: [string, string][]; usage: string; warranty: string;
 };
 export type Slide = { image: string; alt: string; link: string };
-export type ShopData = { site: Site; categories: Category[]; products: Product[]; slides: Slide[]; policies: Record<string, { title: string; html: string }> };
+export type Social = Pick<SocialCfg, "template" | "bg" | "textColor" | "desktop" | "mobile" | "effect" | "defaultOpen" | "showBadge" | "itemMode" | "itemBg" | "itemText" | "title" | "subtitle" | "message" | "ctaLabel" | "avatar"> & { ctaHref: string; items: FxItem[] };
+export type ShopData = { social: Social | null; site: Site; categories: Category[]; products: Product[]; slides: Slide[]; policies: Record<string, { title: string; html: string }> };
 export type Post = (typeof postsJson)[number];
 export const posts: Post[] = [...postsJson].sort((a, b) => b.date.localeCompare(a.date));
 export const img = (n: string) => `/images/${n}-minh-hoa.webp`;

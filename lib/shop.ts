@@ -4,13 +4,14 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { getDb } from "@cms/lib/db";
 import { pullDb } from "@cms/lib/sync";
-import { companyDefaults, getCompany, phoneList, safeUrl } from "@cms/lib/settings";
+import { companyDefaults, getCompany, getSocial, phoneList, safeUrl } from "@cms/lib/settings";
+import { SOCIAL_DESC, socialLabel, type FxItem } from "@cms/lib/social-shared";
 import { getHomeBanners } from "@cms/lib/banners";
 import { getCategories, listProducts } from "@cms/lib/queries";
 import { listActivePages, pageBodyHtml } from "@cms/lib/pages";
 import categoriesJson from "@/content/categories.json";
 import productsJson from "@/content/products.json";
-import { site, type Category, type Product, type ShopData, type Slide } from "./data";
+import { site, type Category, type Product, type ShopData, type Slide, type Social } from "./data";
 
 function contact() {
   // Chỉ dùng giá trị quản trị đã lưu và khác giá trị giữ chỗ (0900.000.000, admin@example.com…).
@@ -29,6 +30,19 @@ function contact() {
     zalo: zalo && !zaloUrl ? zalo : site.zalo,
     zaloUrl: zaloUrl || site.zaloUrl,
   };
+}
+
+// Chỉ thay các nút có sẵn của website khi quản trị đã lưu cấu hình và đang bật hiển thị.
+function social(): Social | null {
+  if (!getDb().prepare("SELECT 1 FROM site_settings WHERE key = 'social'").get()) return null;
+  const s = getSocial();
+  const items: FxItem[] = s.items.flatMap((i) => {
+    const href = i.type === "email" ? `mailto:${i.url}` : i.type === "phone" ? `tel:${i.url.replace(/[^\d+]/g, "")}` : safeUrl(i.url);
+    return href ? [{ type: i.type, href, label: socialLabel(i.type, i.label), desc: SOCIAL_DESC[i.type] ?? "", external: /^https?:/i.test(href), image: i.image, fa: i.fa }] : [];
+  });
+  if (!s.enabled || !items.length) return null;
+  const { template, bg, textColor, desktop, mobile, effect, defaultOpen, showBadge, itemMode, itemBg, itemText, title, subtitle, message, ctaLabel, avatar } = s;
+  return { template, bg, textColor, desktop, mobile, effect, defaultOpen, showBadge, itemMode, itemBg, itemText, title, subtitle, message, ctaLabel, avatar, ctaHref: safeUrl(s.ctaUrl) || items[0].href, items };
 }
 
 export const getShopData = cache(async (): Promise<ShopData> => {
@@ -84,5 +98,5 @@ export const getShopData = cache(async (): Promise<ShopData> => {
   const policies = Object.fromEntries(listActivePages().map((p) => [p.slug, { title: p.title, html: pageBodyHtml(p.content) }]));
 
   getDb();
-  return { site: contact(), categories, products, slides, policies };
+  return { site: contact(), categories, products, slides, policies, social: social() };
 });

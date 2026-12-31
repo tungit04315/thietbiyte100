@@ -8,6 +8,7 @@ import { siteUrl } from "@/lib/data";
 import { getShopData } from "@/lib/shop";
 import { ShopProvider } from "@/components/shop-data";
 import { RefreshData } from "@/components/refresh-data";
+import { SocialWidget } from "@/components/social-widget";
 import { tel } from "@/lib/format";
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ShopProvider data={data}>
         <StoreProvider>
           <RefreshData />
+          {data.social && <SocialWidget s={data.social} />}
           <ScrollFx />
           <Header />
           <main id="noi-dung">{children}</main>
