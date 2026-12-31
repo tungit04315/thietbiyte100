@@ -3,7 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { seedIfEmpty } from "./seed";
 
-const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || "./data");
+const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || (process.env.VERCEL ? "/tmp/data" : "./data"));
+export const DB_FILE = path.join(DATA_DIR, "giftpro.db");
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS categories (
@@ -214,7 +215,7 @@ export function ensureMediaSchema(db: Database.Database): void {
 
 function open(): Database.Database {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const db = new Database(path.join(DATA_DIR, "giftpro.db"));
+  const db = new Database(DB_FILE);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
   db.pragma("busy_timeout = 5000");
@@ -259,6 +260,11 @@ export function getDb(): Database.Database {
     seedIfEmpty(globalThis.__giftDb);
   }
   return globalThis.__giftDb;
+}
+
+export function closeDb(): void {
+  globalThis.__giftDb?.close();
+  globalThis.__giftDb = undefined;
 }
 
 export const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
