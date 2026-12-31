@@ -7,6 +7,7 @@ import "../globals.css";
 import { siteUrl } from "@/lib/data";
 import { getShopData } from "@/lib/shop";
 import { ShopProvider } from "@/components/shop-data";
+import { RefreshData } from "@/components/refresh-data";
 import { tel } from "@/lib/format";
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#noi-dung" className="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Bỏ qua menu</a>
         <ShopProvider data={data}>
         <StoreProvider>
+          <RefreshData />
           <ScrollFx />
           <Header />
           <main id="noi-dung">{children}</main>

@@ -72,7 +72,10 @@ export const getShopData = cache(async (): Promise<ShopData> => {
 
   const categories: Category[] = roots.map((c) => {
     const base = categoriesJson.find((x) => x.slug === c.slug);
-    const image = base ? `/images/${base.image}-minh-hoa.webp` : products.find((p) => p.category === c.slug)?.images[0] ?? "/images/og-thiet-bi-y-te.jpg";
+    // Ưu tiên ảnh thật đã tải lên của một sản phẩm trong danh mục; chưa có thì dùng hình minh họa.
+    const inCategory = products.filter((p) => p.category === c.slug);
+    const uploaded = inCategory.find((p) => p.images[0].startsWith("/uploads/"))?.images[0];
+    const image = uploaded ?? (base ? `/images/${base.image}-minh-hoa.webp` : inCategory[0]?.images[0] ?? "/images/og-thiet-bi-y-te.jpg");
     return { slug: c.slug, name: c.name, short: c.description, group: base?.group ?? "Sản phẩm khác", image };
   });
 
