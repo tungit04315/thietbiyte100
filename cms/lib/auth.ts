@@ -1,7 +1,9 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { after } from "next/server";
 import { getDb } from "./db";
+import { pullDb, pushDb } from "./sync";
 
 const COOKIE = "gp_session";
 const MAX_AGE = 60 * 60 * 24 * 14; // 14 ngày
@@ -42,6 +44,8 @@ export async function destroySession(): Promise<void> {
 }
 
 export async function getCurrentUser(): Promise<SessionUser | null> {
+  await pullDb();
+  after(pushDb); // chạy sau khi trả kết quả, lúc mọi thay đổi đã ghi xong
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;

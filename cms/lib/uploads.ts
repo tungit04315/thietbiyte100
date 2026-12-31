@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { UPLOAD_DIR } from "./db";
+import { cloudEnabled, store } from "./firebase";
 import { findUsages, forgetMedia, recordMedia } from "./media";
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -43,16 +44,29 @@ export async function saveImage(file: File, opts?: { folder?: string }): Promise
   const name = `${crypto.randomBytes(12).toString("hex")}.webp`;
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
   await fs.writeFile(path.join(UPLOAD_DIR, name), buf);
+  if (cloudEnabled()) await store().doc(`cms_images/${name}`).set({ data: buf });
   try { recordMedia(name, file.name, buf.length, opts?.folder); } catch { /* ảnh vẫn dùng được dù chưa ghi vào kho */ }
   return { url: `/uploads/${name}` };
 }
 
 /** Xóa tệp ảnh đã tải lên (chỉ nhận đường dẫn /uploads/<tên hợp lệ>) khi ảnh bị thay/gỡ để không để rác. */
+/** Máy chủ mới chưa có file thì tải từ Firestore về. */
+export async function ensureLocal(name: string): Promise<void> {
+  const file = path.join(UPLOAD_DIR, name);
+  try { await fs.access(file); return; } catch { /* chưa có trên máy này */ }
+  if (!cloudEnabled() || !UPLOAD_NAME_RE.test(name)) return;
+  const doc = (await store().doc(`cms_images/${name}`).get()).data();
+  if (!doc) return;
+  await fs.mkdir(UPLOAD_DIR, { recursive: true });
+  await fs.writeFile(file, doc.data as Buffer);
+}
+
 export async function removeUpload(url: string): Promise<void> {
   const m = /^\/uploads\/([a-f0-9]{24}\.(?:jpg|png|webp|gif|avif))$/.exec(url);
   if (!m) return;
   // Ảnh có thể được chọn từ kho để dùng ở nhiều nơi: chỉ xóa tệp khi không còn nơi nào tham chiếu tới.
   try { if (findUsages(m[1]).length) return; } catch { /* không kiểm tra được thì giữ tệp cho an toàn */ return; }
   try { await fs.unlink(path.join(UPLOAD_DIR, m[1])); } catch { /* đã không còn */ }
+  if (cloudEnabled()) await store().doc(`cms_images/${m[1]}`).delete();
   try { forgetMedia(m[1]); } catch { /* bỏ qua */ }
 }

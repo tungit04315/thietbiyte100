@@ -10,7 +10,7 @@ import { requireAdmin } from "@cms/lib/auth";
 import { getDb, UPLOAD_DIR } from "@cms/lib/db";
 import { sanitizeHtml } from "@cms/lib/html";
 import { recordMedia } from "@cms/lib/media";
-import { removeUpload, saveImage } from "@cms/lib/uploads";
+import { removeUpload, saveImage, ensureLocal } from "@cms/lib/uploads";
 import { getPageFull } from "@cms/lib/pages";
 import { autoSchema, deleteSeo, getSeo, parseSeoForm, renameSeoKey, saveSeo } from "@cms/lib/seo";
 import { LOCKED_PAGE_SLUG, SLUG_RE, getSystemRoute, slugifyVi, stripHtml, type SeoScope } from "@cms/lib/seo-shared";
@@ -31,6 +31,7 @@ async function cloneUpload(url: string): Promise<string> {
   if (!m) return url.startsWith("http") ? url : "";
   try {
     const name = `${crypto.randomBytes(12).toString("hex")}.${m[1]}`;
+    await ensureLocal(path.basename(url));
     await fs.copyFile(path.join(UPLOAD_DIR, path.basename(url)), path.join(UPLOAD_DIR, name));
     try { const st = await fs.stat(path.join(UPLOAD_DIR, name)); recordMedia(name, path.basename(url), st.size); } catch { /* bỏ qua */ }
     return `/uploads/${name}`;

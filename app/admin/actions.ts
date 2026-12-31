@@ -390,6 +390,7 @@ export async function adminLogin(_prev: AdminState, fd: FormData): Promise<Admin
   const password = String(fd.get("password") ?? "").slice(0, 100);
   if (!email || !password) return { error: "Vui lòng nhập email và mật khẩu." };
   const key = await clientKey();
+  await getCurrentUser(); // nạp dữ liệu mới nhất và lưu lại sau khi đăng nhập
   if (!rateLimit(`admin-login:${key}`, 8, 10 * 60_000) || !rateLimit(`admin-login-email:${email}`, 6, 10 * 60_000)) {
     return { error: "Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau ít phút." };
   }

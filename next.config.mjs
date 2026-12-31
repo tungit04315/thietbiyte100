@@ -5,7 +5,7 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
 export default {
-  serverExternalPackages: ["better-sqlite3"],
+  serverExternalPackages: ["better-sqlite3", "firebase-admin"],
   experimental: { serverActions: { bodySizeLimit: "16mb" } },
   trailingSlash: true,
   poweredByHeader: false,
