@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- ảnh tải lên cục bộ (/uploads), kích thước do quản trị chọn */
 "use client";
 
+import { BrandIcon } from "./BrandIcon";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
@@ -13,7 +14,7 @@ export interface NavChild { href: string; label: string }
 export interface NavItem { href: string; label: string; icon: IconName; badge?: number; children?: NavChild[] }
 export interface NavGroup { title: string; items: NavItem[] }
 interface Props {
-  brand: string;
+  brand: { name: string; logo: string };
   user: { name: string; email: string; avatar?: string };
   groups: NavGroup[];
   alerts: { pendingOrders: number; newContacts: number };
@@ -117,9 +118,9 @@ export function AdminShell({ brand, user, groups, alerts, children }: Props) {
 
       <aside className="adm-sidebar" data-open={drawer} aria-label="Điều hướng quản trị">
         <div className="flex h-16 shrink-0 items-center gap-3 border-b border-line px-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white" style={{ color: "#fff" }}>TM</span>
+          <BrandIcon logo={brand.logo} className="h-9 w-9" />
           <div className="adm-brand-text min-w-0 leading-tight">
-            <p className="truncate text-sm font-extrabold text-navy">{brand}</p>
+            <p className="truncate text-sm font-extrabold text-navy">{brand.name}</p>
             <p className="text-[11px] text-muted">Hệ thống quản trị</p>
           </div>
           <button type="button" className="adm-iconbtn ml-auto lg:hidden" onClick={() => setDrawer(false)} aria-label="Đóng menu"><Icon name="x" /></button>

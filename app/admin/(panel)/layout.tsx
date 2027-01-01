@@ -1,6 +1,6 @@
 import { requireAdmin } from "@cms/lib/auth";
 import { getDb } from "@cms/lib/db";
-import { SITE } from "@cms/lib/config";
+import { siteIdentity } from "@cms/lib/identity";
 import { AdminShell, type NavGroup } from "@cms/components/admin/AdminShell";
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
@@ -61,7 +61,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   ];
 
   return (
-    <AdminShell brand={SITE.name} user={{ name: user.name, email: user.email, avatar }} groups={groups} alerts={{ pendingOrders, newContacts }}>
+    <AdminShell brand={siteIdentity()} user={{ name: user.name, email: user.email, avatar }} groups={groups} alerts={{ pendingOrders, newContacts }}>
       {children}
     </AdminShell>
   );

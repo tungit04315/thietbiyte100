@@ -22,7 +22,7 @@ export function BrandingForm({ cfg }: { cfg: BrandingCfg }) {
           <div className="grid gap-5 xl:grid-cols-2 xl:items-start">
             <Panel title="Logo">
               <ImageDrop name="logo" current={cfg.logo} error={fe.logo}
-                hint="Khuyến nghị: chiều cao 80–120px, nền trong suốt (jpg, png, webp, gif, avif; tối đa 2MB)." />
+                hint="Khuyến nghị: ảnh vuông 256 × 256px hoặc ngang tối đa 2,5:1 (ví dụ 330 × 132px), nền trong suốt (jpg, png, webp, gif, avif; tối đa 2MB)." />
               <p className="text-xs text-muted">Thay biểu tượng khiên ở đầu trang (nền trắng) và chân trang (nền xanh đậm). Nên dùng logo nền trong suốt. Chưa tải logo: dùng biểu tượng khiên mặc định.</p>
             </Panel>
             <Panel title="Favicon">

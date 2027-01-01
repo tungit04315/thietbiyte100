@@ -4,6 +4,7 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { getDb } from "@cms/lib/db";
 import { pullDb } from "@cms/lib/sync";
+import { siteName } from "@cms/lib/identity";
 import { companyDefaults, getBranding, getCompany, getSocial, DEFAULT_COPYRIGHT, phoneList, safeUrl } from "@cms/lib/settings";
 import { SOCIAL_DESC, socialLabel, type FxItem } from "@cms/lib/social-shared";
 import { getHomeBanners } from "@cms/lib/banners";
@@ -28,7 +29,7 @@ function contact() {
   const zaloUrl = /^https?:/i.test(zalo) ? safeUrl(zalo) : "";
   const branding = getBranding();
   const link = zaloUrl || site.zaloUrl;
-  const name = branding.siteName || pick("name") || site.name;
+  const name = siteName();
   return {
     ...site,
     name,
