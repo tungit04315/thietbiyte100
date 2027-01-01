@@ -13,6 +13,13 @@ import categoriesJson from "@/content/categories.json";
 import productsJson from "@/content/products.json";
 import { site, type Category, type Brand, type Product, type ShopData, type Slide, type Social } from "./data";
 
+// Số hiển thị lấy từ chính liên kết Zalo để chữ và nơi mở ra luôn khớp nhau.
+// Liên kết không chứa số điện thoại (nhóm, OA…) thì không hiện số nào.
+function zaloLabel(url: string) {
+  const m = /^https?:\/\/(?:www\.)?zalo\.me\/(?:0|\+?84)(\d{9})\/?(?:[?#]|$)/i.exec(url);
+  return m ? `0${m[1]}`.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3") : "Nhắn tin";
+}
+
 function contact() {
   // Chỉ dùng giá trị quản trị đã lưu và khác giá trị giữ chỗ (0900.000.000, admin@example.com…).
   const saved = getCompany(), blank = companyDefaults();
@@ -20,6 +27,7 @@ function contact() {
   const zalo = pick("zalo");
   const zaloUrl = /^https?:/i.test(zalo) ? safeUrl(zalo) : "";
   const branding = getBranding();
+  const link = zaloUrl || site.zaloUrl;
   const name = branding.siteName || pick("name") || site.name;
   return {
     ...site,
@@ -29,8 +37,8 @@ function contact() {
     email: pick("email") || site.email,
     address: pick("address") || site.address,
     hotline: phoneList(pick("hotline"))[0]?.display || site.hotline,
-    zalo: zalo && !zaloUrl ? zalo : site.zalo,
-    zaloUrl: zaloUrl || site.zaloUrl,
+    zalo: link ? zaloLabel(link) : zalo || site.zalo,
+    zaloUrl: link,
   };
 }
 
