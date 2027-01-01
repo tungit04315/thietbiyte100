@@ -1,21 +1,21 @@
 import { notFound } from "next/navigation";
-import { categories, meta, products, siteUrl } from "@/lib/data";
+import { meta, siteUrl } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
 import { BuyBox, ProductCard } from "@/components/product";
 import { Crumbs, JsonLd } from "@/components/ui";
 import { Gallery } from "@/components/gallery";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: P) {
   const { slug } = await params;
-  const p = products.find((x) => x.slug === slug);
+  const p = (await getShopData()).products.find((x) => x.slug === slug);
   // Sản phẩm DEMO không cho Google lập chỉ mục.
   return p ? meta(`${p.name} (${p.code})`, `${p.name}: thông tin, thông số, cách dùng. Đặt mua hoặc gửi yêu cầu báo giá sỉ.`, `/san-pham/${p.slug}/`, p.images[0], !p.demo) : {};
 }
 
 export default async function Page({ params }: P) {
   const { slug } = await params;
+  const { products, categories } = await getShopData();
   const p = products.find((x) => x.slug === slug);
   if (!p) notFound();
   const c = categories.find((x) => x.slug === p.category)!;
@@ -32,7 +32,7 @@ export default async function Page({ params }: P) {
         </div>
       </div>
       <div className="wrap mt-12 grid max-w-4xl gap-10">
-        <section><h2 className="h2">Mô tả chi tiết</h2><p className="mt-3">{p.description}</p></section>
+        <section><h2 className="h2">Mô tả chi tiết</h2><div className="mt-3 [&_img]:max-w-full [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: p.descriptionHtml }} /></section>
         <section><h2 className="h2">Thông số kỹ thuật</h2><table className="mt-3 w-full text-sm"><tbody>{p.specs.map(([k, v]) => <tr key={k} className="border-b border-line odd:bg-mist"><th scope="row" className="w-1/2 p-3 text-left font-semibold">{k}</th><td className="p-3">{v}</td></tr>)}</tbody></table></section>
         <section><h2 className="h2">Hướng dẫn sử dụng</h2><p className="mt-3">{p.usage}</p></section>
         <section><h2 className="h2">Chính sách bảo hành</h2><p className="mt-3">{p.warranty}</p></section>

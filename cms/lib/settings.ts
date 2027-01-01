@@ -25,7 +25,7 @@ export interface SocialCfg {
 }
 
 /** Nhận diện thương hiệu: logo, favicon, nội dung chân trang. Trống = dùng giao diện mặc định. */
-export interface BrandingCfg { logo: string; favicon: string; footerHtml: string; copyright: string }
+export interface BrandingCfg { siteName: string; tagline: string; logo: string; favicon: string; footerHtml: string; copyright: string }
 export const DEFAULT_COPYRIGHT = "© {year} {name} – Thiết Bị Y Tế. Giá và khuyến mãi có thể thay đổi, vui lòng liên hệ để xác nhận trước khi mua.";
 
 export { SOCIAL_TYPES } from "./settings-shared";
@@ -42,7 +42,7 @@ export function companyDefaults(): Company {
   };
 }
 const sp = (left: number, right: number, bottom: number): Spacing => ({ on: true, left, right, bottom });
-export const brandingDefaults = (): BrandingCfg => ({ logo: "", favicon: "", footerHtml: "", copyright: DEFAULT_COPYRIGHT });
+export const brandingDefaults = (): BrandingCfg => ({ siteName: "", tagline: "", logo: "", favicon: "", footerHtml: "", copyright: DEFAULT_COPYRIGHT });
 export const popupDefaults = (): PopupCfg => ({ enabled: false, repeat: false, title: "", content: "", link: "", image: "" });
 export const hotlineDefaults = (): HotlineCfg => ({
   enabled: true, template: 1, bgIcon: "#2563eb", bgHotline: "#2563eb", textColor: "#ffffff",

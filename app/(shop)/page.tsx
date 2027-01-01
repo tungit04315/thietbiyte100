@@ -1,7 +1,9 @@
 import { RotatingTitle } from "@/components/rotating-title";
 import Link from "next/link";
 import { Suspense } from "react";
-import { hasDemo, meta, site } from "@/lib/data";
+import { meta } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
+import { HeroSlides } from "@/components/hero-slides";
 import { ProductTabs } from "@/components/product";
 import { QuoteForm } from "@/components/forms";
 import { Categories, ContactCta, LatestPosts, Why } from "@/components/sections";
@@ -12,7 +14,9 @@ export const metadata = meta("Thiết bị y tế, dụng cụ và vật tư y t
 const benefits = [["grid", "Đa dạng thiết bị y tế"], ["help", "Tư vấn lựa chọn sản phẩm"], ["people", "Hỗ trợ khách mua sỉ và lẻ"], ["shield", "Hỗ trợ khách hàng sau mua"]];
 const partners = ["Nhà thuốc", "Phòng khám", "Cửa hàng thiết bị y tế", "Đại lý phân phối", "Doanh nghiệp", "Cơ sở chăm sóc sức khỏe"];
 
-export default function Home() {
+export default async function Home() {
+  const { site, products } = await getShopData();
+  const hasDemo = products.some((p) => p.demo);
   return (
     <>
       <section className="bg-[radial-gradient(ellipse_60%_80%_at_85%_40%,#ffe3ad,transparent_70%),linear-gradient(135deg,var(--color-pale),#fff)]">
@@ -29,10 +33,7 @@ export default function Home() {
               <Link href="/khach-mua-si/" className="btn btn-ghost uppercase">Hợp tác mua sỉ</Link>
             </div>
           </div>
-          <figure className="hero-art">
-            <img src={site.banner.image} alt="Bộ thiết bị y tế: máy đo huyết áp, ống nghe, máy đo đường huyết, máy đo SpO2, nhiệt kế và túi sơ cứu" width={960} height={720} fetchPriority="high" className="w-full" />
-            <figcaption className="text-right text-xs text-ink/60">Ảnh minh họa</figcaption>
-          </figure>
+          <HeroSlides />
         </div>
       </section>
 

@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { products, site, type Product } from "@/lib/data";
+import type { Product } from "@/lib/data";
+import { useShop } from "./shop-data";
 import { tel, vnd } from "@/lib/format";
 import { useStore } from "./store";
 import { Zalo } from "./zalo";
@@ -35,6 +36,7 @@ export function ProductCard({ p, h = "h3" }: { p: Product; h?: "h2" | "h3" }) {
 
 const tabs = [["noibat", "Nổi bật"], ["banchay", "Bán chạy"], ["moi", "Mới"], ["khuyenmai", "Khuyến mãi"]];
 export function ProductTabs() {
+  const { products } = useShop();
   const [tab, setTab] = useState("noibat");
   const list = products.filter((p) => p.flags.includes(tab)).slice(0, 8);
   return (
@@ -50,6 +52,7 @@ export function ProductTabs() {
 }
 
 export function BuyBox({ p }: { p: Product }) {
+  const { site } = useShop();
   const { add } = useStore();
   const [qty, setQty] = useState(1);
   const router = useRouter();

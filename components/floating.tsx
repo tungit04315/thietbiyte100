@@ -2,13 +2,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import site from "@/content/site.json";
+import { useShop } from "./shop-data";
 import { tel } from "@/lib/format";
 import { Icon } from "./ui";
 import { Zalo } from "./zalo";
 import { useStore } from "./store";
 
 export function Floating() {
+  const { site, social } = useShop();
+  // Có nút mạng xã hội từ CMS: bỏ nút Liên hệ, Zalo có sẵn và đưa các nút còn lại để không đè lên nhau.
+  const socialRight = !!social && social.desktop.left === 0;
   const [top, setTop] = useState(false);
   const { count } = useStore();
   const path = usePathname();
@@ -17,10 +20,14 @@ export function Floating() {
   const round = "grid size-12 place-items-center rounded-full shadow-lg";
   return (
     <>
-      <div className="fixed right-3 bottom-24 z-30 flex flex-col gap-3 lg:right-5 lg:bottom-6">
+      <div className={`fixed bottom-24 z-30 flex flex-col gap-3 lg:bottom-6 ${socialRight ? "left-3 lg:left-5" : "right-3 lg:right-5"}`}>
         {top && <button type="button" className={`${round} border border-line bg-white text-navy`} aria-label="Về đầu trang" onClick={() => window.scrollTo({ top: 0 })}><Icon n="up" /></button>}
-        <Link href="/lien-he/" className={`${round} hidden bg-navy text-white lg:grid`} aria-label="Liên hệ nhanh" title="Liên hệ nhanh"><Icon n="mail" /></Link>
-        <Zalo className={`${round} hidden bg-cyan font-bold text-navy lg:grid`} label="Nhắn Zalo">Zalo</Zalo>
+        {!social && (
+          <>
+            <Link href="/lien-he/" className={`${round} hidden bg-navy text-white lg:grid`} aria-label="Liên hệ nhanh" title="Liên hệ nhanh"><Icon n="mail" /></Link>
+            <Zalo className={`${round} hidden bg-cyan font-bold text-navy lg:grid`} label="Nhắn Zalo">Zalo</Zalo>
+          </>
+        )}
         <a href={tel(site.hotline)} className={`${round} hidden bg-blue text-white lg:grid`} aria-label={`Gọi ${site.hotline}`}><Icon n="phone" /></a>
       </div>
       {!isProduct && (

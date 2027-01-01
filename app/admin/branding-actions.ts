@@ -40,6 +40,10 @@ export async function saveBranding(_p: ContentState, fd: FormData): Promise<Cont
   if (!/<img\b/i.test(footerHtml) && !stripHtml(footerHtml)) footerHtml = "";
   const copyright = String(fd.get("copyright") ?? "").replace(/\s+/g, " ").trim().slice(0, 300) || DEFAULT_COPYRIGHT;
 
+  const line = (k: string, max: number) => String(fd.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+  const siteName = line("siteName", 80);
+  const tagline = line("tagline", 120);
+
   if (Object.keys(fe).length) {
     // Dọn ảnh vừa tải lên của trường còn lại vì lần lưu này bị hủy.
     if (logo.url !== cur.logo) await removeUpload(logo.url);
@@ -47,7 +51,7 @@ export async function saveBranding(_p: ContentState, fd: FormData): Promise<Cont
     return { error: "Vui lòng kiểm tra lại các trường báo lỗi.", fieldErrors: fe };
   }
 
-  writeSetting("branding", { logo: logo.url, favicon: favicon.url, footerHtml, copyright });
+  writeSetting("branding", { siteName, tagline, logo: logo.url, favicon: favicon.url, footerHtml, copyright });
   if (logo.drop) await removeUpload(logo.drop);
   if (favicon.drop) await removeUpload(favicon.drop);
   revalidatePath("/", "layout");

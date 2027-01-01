@@ -1,10 +1,11 @@
 "use client";
 import type { ReactNode } from "react";
-import site from "@/content/site.json";
+import { useShop } from "./shop-data";
 import { useStore } from "./store";
 
 // Có zaloUrl chính thức thì mở Zalo; chưa có thì sao chép số, không tự đoán đường dẫn.
 export function Zalo({ className, children, label }: { className?: string; children: ReactNode; label?: string }) {
+  const { site } = useShop();
   const { notify } = useStore();
   if (site.zaloUrl) return <a className={className} href={site.zaloUrl} target="_blank" rel="noopener" aria-label={label}>{children}</a>;
   return (

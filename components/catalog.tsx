@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { categories, products } from "@/lib/data";
+import { useShop } from "./shop-data";
 import { fold } from "@/lib/format";
 import { ProductCard } from "./product";
 
@@ -10,6 +10,7 @@ const prices: [string, string, number, number][] = [["", "Tất cả mức giá"
 const uniq = (a: string[]) => [...new Set(a)].sort((x, y) => x.localeCompare(y, "vi"));
 
 export function Catalog({ category }: { category?: string }) {
+  const { categories, products } = useShop();
   const base = category ? products.filter((p) => p.category === category) : products;
   const sp = useSearchParams();
   const [q, setQ] = useState("");

@@ -1,13 +1,12 @@
 import { notFound } from "next/navigation";
-import { img, meta, posts, products, site, siteUrl } from "@/lib/data";
+import { img, meta, posts, siteUrl } from "@/lib/data";
+import { getShopData } from "@/lib/shop";
 import { ProductCard } from "@/components/product";
 import { ContactCta, PostCard } from "@/components/sections";
 import { Crumbs, JsonLd } from "@/components/ui";
 import { viDate } from "@/lib/format";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: P) {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
@@ -18,6 +17,7 @@ export default async function Page({ params }: P) {
   const { slug } = await params;
   const post = posts.find((x) => x.slug === slug);
   if (!post) notFound();
+  const { products, site } = await getShopData();
   const product = products.find((p) => p.slug === post.product);
   const others = [...posts].filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 2);
   return (

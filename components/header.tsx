@@ -2,15 +2,14 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { categories, products, site, img } from "@/lib/data";
+import { useShop } from "./shop-data";
 import { fold, tel, vnd } from "@/lib/format";
 import { Icon, Logo } from "./ui";
 import { Zalo } from "./zalo";
 import { useStore } from "./store";
 
-const groups = [...new Set(categories.map((c) => c.group))];
-
 function Search({ id }: { id: string }) {
+  const { products } = useShop();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -37,6 +36,8 @@ function Search({ id }: { id: string }) {
 }
 
 export function Header() {
+  const { site, categories, brand } = useShop();
+  const groups = [...new Set(categories.map((c) => c.group))];
   const { count } = useStore();
   const path = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -70,7 +71,7 @@ export function Header() {
         <div aria-hidden="true" className="runbar h-1" />
         <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
           <button type="button" className="iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu"><Icon n="menu" className="size-6" /></button>
-          <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} /></div>
+          <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} image={brand.logo} /></div>
           <div className="hidden flex-1 lg:block"><Search id="q-desk" /></div>
           <a href={tel(site.hotline)} className="hidden shrink-0 text-sm leading-tight xl:block">Tư vấn<span className="block text-lg font-bold text-blue">{site.hotline}</span></a>
           <Link href="/lien-he/" className="btn btn-accent hidden !min-h-11 shrink-0 lg:inline-flex">Nhận tư vấn</Link>
@@ -83,7 +84,7 @@ export function Header() {
             {link("/", "Trang chủ")}
             {link("/gioi-thieu/", "Giới thiệu")}
             {drop("sp", "Sản phẩm", <ul>{[["/san-pham/", "Tất cả sản phẩm"], ["/san-pham/?tab=noibat", "Sản phẩm nổi bật"], ["/san-pham/?tab=banchay", "Sản phẩm bán chạy"], ["/san-pham/?tab=moi", "Sản phẩm mới"], ["/san-pham/?tab=khuyenmai", "Sản phẩm khuyến mãi"]].map(([h, l]) => <li key={h}><a href={h} className="block rounded-lg px-3 py-2 hover:bg-pale">{l}</a></li>)}</ul>)}
-            {drop("dm", "Danh mục thiết bị y tế", <div className="grid grid-cols-4 gap-6">{groups.map((g) => <div key={g}><p className="mb-2 font-bold text-navy">{g}</p>{categories.filter((c) => c.group === g).map((c) => <Link key={c.slug} href={`/danh-muc/${c.slug}/`} className="flex items-center gap-2 rounded-lg p-1.5 text-sm hover:bg-pale"><img src={img(c.image)} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md" />{c.name}</Link>)}</div>)}</div>, true)}
+            {drop("dm", "Danh mục thiết bị y tế", <div className="grid grid-cols-4 gap-6">{groups.map((g) => <div key={g}><p className="mb-2 font-bold text-navy">{g}</p>{categories.filter((c) => c.group === g).map((c) => <Link key={c.slug} href={`/danh-muc/${c.slug}/`} className="flex items-center gap-2 rounded-lg p-1.5 text-sm hover:bg-pale"><img src={c.image} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md" />{c.name}</Link>)}</div>)}</div>, true)}
             {link("/khach-mua-si/", "Khách hàng mua sỉ")}
             {link("/tin-tuc/", "Tin tức – Kiến thức y tế")}
             {link("/lien-he/", "Liên hệ")}

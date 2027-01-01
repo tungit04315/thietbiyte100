@@ -41,7 +41,8 @@ export function generateMetadata(): Metadata {
   const token = gscToken(getCompany().searchConsole);
   const { favicon } = getBranding();
   const meta: Metadata = token ? { ...baseMetadata, verification: { google: token } } : { ...baseMetadata };
-  if (favicon) {
+  if (!favicon) meta.icons = { icon: "/icon.svg" };
+  else {
     const type = ICON_TYPE[favicon.split(".").pop() ?? ""];
     meta.icons = { icon: [{ url: favicon, ...(type ? { type } : {}) }], shortcut: favicon, apple: favicon };
   }
