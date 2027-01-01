@@ -1,3 +1,5 @@
+import { pullDb } from "@cms/lib/sync";
+import { siteIdentity } from "@cms/lib/identity";
 import type { Metadata, Viewport } from "next";
 import "./cms.css";
 import { SITE } from "@cms/lib/config";
@@ -37,10 +39,19 @@ const baseMetadata: Metadata = {
 // Mã xác minh Google Search Console và favicon lấy từ trang quản trị (Cấu hình chung, Logo & Favicon).
 const ICON_TYPE: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif", avif: "image/avif" };
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  await pullDb();
+  const { name } = siteIdentity();
   const token = gscToken(getCompany().searchConsole);
   const { favicon } = getBranding();
-  const meta: Metadata = token ? { ...baseMetadata, verification: { google: token } } : { ...baseMetadata };
+  const meta: Metadata = {
+    ...baseMetadata,
+    title: { default: `${name} – Quản trị`, template: `%s | Quản trị ${name}` },
+    applicationName: name,
+    openGraph: { ...baseMetadata.openGraph, siteName: name, title: `${name} – ${SITE.tagline}` },
+    twitter: { card: "summary", title: name, description: SITE.tagline },
+    ...(token ? { verification: { google: token } } : {}),
+  };
   if (!favicon) meta.icons = { icon: "/icon.svg" };
   else {
     const type = ICON_TYPE[favicon.split(".").pop() ?? ""];

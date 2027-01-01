@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@cms/lib/auth";
-import { SITE } from "@cms/lib/config";
+import { siteIdentity } from "@cms/lib/identity";
+import { BrandIcon } from "@cms/components/admin/BrandIcon";
 import { AdminLoginForm } from "@cms/components/admin/AdminLoginForm";
 import { Icon } from "@cms/components/admin/Icon";
 import { LoginSpotlight } from "@cms/components/admin/LoginSpotlight";
@@ -19,6 +20,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   const safe = next && (next === "/admin" || next.startsWith("/admin/")) && !next.startsWith("//") && !next.includes("\\") ? next : "/admin";
   const user = await getCurrentUser();
   if (user?.role === "admin") redirect(safe);
+  const brand = siteIdentity();
 
   const features = [
     { icon: "orders", text: "Theo dõi và xử lý đơn hàng theo thời gian thực" },
@@ -37,8 +39,8 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <LoginSpotlight />
           <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
             <div className="fx-in flex items-center gap-3">
-              <span className="fx-logo flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563eb] text-base font-extrabold text-white">TM</span>
-              <div className="leading-tight"><p className="text-lg font-extrabold text-white">{SITE.name}</p><p className="text-xs text-slate-400">Hệ thống quản trị</p></div>
+              <span className="fx-logo flex"><BrandIcon logo={brand.logo} className="h-11 w-11" /></span>
+              <div className="leading-tight"><p className="text-lg font-extrabold text-white">{brand.name}</p><p className="text-xs text-slate-400">Hệ thống quản trị</p></div>
             </div>
             <div className="max-w-md">
               <h1 style={delay(0.1)} className="fx-in text-4xl font-extrabold leading-tight text-white">Quản lý cửa hàng gọn gàng, rõ ràng, <span className="fx-shine-text">an toàn.</span></h1>
@@ -53,15 +55,15 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
                 ))}
               </ul>
             </div>
-            <p className="text-xs text-slate-500">© {new Date().getFullYear()} {SITE.legalName}. Chỉ dành cho nhân sự được cấp quyền.</p>
+            <p className="text-xs text-slate-500">© {new Date().getFullYear()} {brand.name}. Chỉ dành cho nhân sự được cấp quyền.</p>
           </div>
         </section>
 
         <section className="fx-side flex items-center justify-center px-5 py-10 sm:px-10">
           <div className="relative z-10 w-full max-w-sm">
             <div className="fx-in mb-8 flex items-center gap-3 lg:hidden">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-extrabold" style={{ color: "#fff" }}>TM</span>
-              <div className="leading-tight"><p className="font-extrabold text-navy">{SITE.name}</p><p className="text-xs text-muted">Hệ thống quản trị</p></div>
+              <BrandIcon logo={brand.logo} className="h-10 w-10" />
+              <div className="leading-tight"><p className="font-extrabold text-navy">{brand.name}</p><p className="text-xs text-muted">Hệ thống quản trị</p></div>
             </div>
             <div style={delay(0.15)} className="fx-in mb-6">
               <span className="adm-badge" data-tone="info"><Icon name="shield" size={14} /> Khu vực bảo mật</span>
