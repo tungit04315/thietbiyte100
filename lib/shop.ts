@@ -4,14 +4,14 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { getDb } from "@cms/lib/db";
 import { pullDb } from "@cms/lib/sync";
-import { companyDefaults, getCompany, getSocial, phoneList, safeUrl } from "@cms/lib/settings";
+import { companyDefaults, getBranding, getCompany, getSocial, DEFAULT_COPYRIGHT, phoneList, safeUrl } from "@cms/lib/settings";
 import { SOCIAL_DESC, socialLabel, type FxItem } from "@cms/lib/social-shared";
 import { getHomeBanners } from "@cms/lib/banners";
 import { getCategories, listProducts } from "@cms/lib/queries";
 import { listActivePages, pageBodyHtml } from "@cms/lib/pages";
 import categoriesJson from "@/content/categories.json";
 import productsJson from "@/content/products.json";
-import { site, type Category, type Product, type ShopData, type Slide, type Social } from "./data";
+import { site, type Category, type Brand, type Product, type ShopData, type Slide, type Social } from "./data";
 
 function contact() {
   // Chỉ dùng giá trị quản trị đã lưu và khác giá trị giữ chỗ (0900.000.000, admin@example.com…).
@@ -19,10 +19,12 @@ function contact() {
   const pick = (k: "name" | "email" | "address" | "hotline" | "zalo") => (saved[k] && saved[k] !== blank[k] ? saved[k].trim() : "");
   const zalo = pick("zalo");
   const zaloUrl = /^https?:/i.test(zalo) ? safeUrl(zalo) : "";
-  const name = pick("name") || site.name;
+  const branding = getBranding();
+  const name = branding.siteName || pick("name") || site.name;
   return {
     ...site,
     name,
+    tagline: branding.tagline || site.tagline,
     displayName: name || site.namePlaceholder,
     email: pick("email") || site.email,
     address: pick("address") || site.address,
@@ -30,6 +32,14 @@ function contact() {
     zalo: zalo && !zaloUrl ? zalo : site.zalo,
     zaloUrl: zaloUrl || site.zaloUrl,
   };
+}
+
+function brand(name: string): Brand {
+  const b = getBranding();
+  // Dòng bản quyền mặc định của CMS khác câu đang dùng trên website nên chỉ thay khi quản trị đã sửa.
+  const custom = b.copyright && b.copyright !== DEFAULT_COPYRIGHT ? b.copyright : "© {year} {name}. Thông tin trên website chỉ để tham khảo, không thay thế tư vấn y tế.";
+  const year = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+  return { logo: b.logo, footerHtml: pageBodyHtml(b.footerHtml), copyright: custom.replaceAll("{year}", year).replaceAll("{name}", name) };
 }
 
 // Chỉ thay các nút có sẵn của website khi quản trị đã lưu cấu hình và đang bật hiển thị.
@@ -98,5 +108,6 @@ export const getShopData = cache(async (): Promise<ShopData> => {
   const policies = Object.fromEntries(listActivePages().map((p) => [p.slug, { title: p.title, html: pageBodyHtml(p.content) }]));
 
   getDb();
-  return { site: contact(), categories, products, slides, policies, social: social() };
+  const info = contact();
+  return { brand: brand(info.displayName), site: info, categories, products, slides, policies, social: social() };
 });

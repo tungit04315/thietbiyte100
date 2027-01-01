@@ -36,7 +36,7 @@ function Search({ id }: { id: string }) {
 }
 
 export function Header() {
-  const { site, categories } = useShop();
+  const { site, categories, brand } = useShop();
   const groups = [...new Set(categories.map((c) => c.group))];
   const { count } = useStore();
   const path = usePathname();
@@ -71,7 +71,7 @@ export function Header() {
         <div aria-hidden="true" className="runbar h-1" />
         <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
           <button type="button" className="iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu"><Icon n="menu" className="size-6" /></button>
-          <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} /></div>
+          <div className="min-w-0 flex-1 lg:w-72 lg:flex-none"><Logo name={site.displayName} tagline={site.tagline} image={brand.logo} /></div>
           <div className="hidden flex-1 lg:block"><Search id="q-desk" /></div>
           <a href={tel(site.hotline)} className="hidden shrink-0 text-sm leading-tight xl:block">Tư vấn<span className="block text-lg font-bold text-blue">{site.hotline}</span></a>
           <Link href="/lien-he/" className="btn btn-accent hidden !min-h-11 shrink-0 lg:inline-flex">Nhận tư vấn</Link>

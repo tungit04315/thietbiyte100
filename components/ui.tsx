@@ -31,10 +31,10 @@ export const Mark = ({ className = "size-11" }: { className?: string }) => (
   </svg>
 );
 
-export function Logo({ name, tagline, light }: { name: string; tagline: string; light?: boolean }) {
+export function Logo({ name, tagline, image, light }: { name: string; tagline: string; image?: string; light?: boolean }) {
   return (
     <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${name}, về trang chủ`}>
-      <Mark className="size-10 shrink-0 sm:size-11" />
+      {image ? <img src={image} alt="" className="h-10 w-auto max-w-28 shrink-0 object-contain sm:h-11" /> : <Mark className="size-10 shrink-0 sm:size-11" />}
       <span className="min-w-0 leading-tight">
         <span className={`block truncate text-base font-extrabold uppercase sm:text-lg ${light ? "text-white" : "text-navy"}`}>{name}</span>
         <span className={`block truncate text-xs ${light ? "text-sky" : "text-blue"}`}>{tagline}</span>
