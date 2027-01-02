@@ -33,6 +33,6 @@ export function meta(title: string, description: string, path: string, image = "
 }
 
 export type Hotline = {
-  effect: "none" | "pulse" | "shake" | "bounce" | "glow" | "shine" | "ring"; enabled: boolean; template: 1 | 2 | 3; bgIcon: string; bgHotline: string; textColor: string; image: string; title: string;
+  effect: "none" | "pulse" | "shake" | "bounce" | "glow" | "shine" | "ring" | "roll"; enabled: boolean; template: 1 | 2 | 3; bgIcon: string; bgHotline: string; textColor: string; image: string; title: string;
   desktop: Social["desktop"]; mobile: Social["desktop"]; phones: { display: string; tel: string }[];
 };

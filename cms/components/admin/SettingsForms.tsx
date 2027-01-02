@@ -132,8 +132,9 @@ export function HotlineForm({ h }: { h: HotlineCfg }) {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {HOTLINE_FX.map(([k, label]) => (
                   <label key={k} className={`fx-${k} flex cursor-pointer flex-col items-center gap-3 rounded-lg border border-line p-4 text-center text-sm`}>
-                    <span className="hl-btn grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: h.bgIcon, "--hl": h.bgIcon } as React.CSSProperties}>
-                      <span className="hl-ico grid h-11 w-11 place-items-center rounded-full"><span className="text-lg">✆</span></span>
+                    <span className={`hl-btn flex h-11 items-center justify-center rounded-full text-xs font-bold text-white ${k === "roll" ? "" : "w-11"}`} style={{ background: h.bgIcon, "--hl": h.bgIcon } as React.CSSProperties}>
+                      {k === "roll" && <span className="hl-num">0900 000 000</span>}
+                      <span className="hl-ico grid h-11 w-11 shrink-0 place-items-center rounded-full"><span className="text-lg">✆</span></span>
                     </span>
                     <span className="flex items-center gap-2"><input type="radio" name="effect" value={k} defaultChecked={h.effect === k} className="h-4 w-4" />{label}</span>
                   </label>

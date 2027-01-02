@@ -16,15 +16,21 @@ export function HotlineWidget({ h, social }: { h: Hotline; social: Social | null
       {h.image ? <img src={h.image} alt="" className="size-[35px] object-contain" /> : <Icon n="phone" />}
     </span>
   );
+  // Hiệu ứng cuộn cần số điện thoại nên mẫu 1 cũng hiện dạng viên thuốc.
+  const roll = h.effect === "roll";
+  const plain = h.template === 1 && !roll;
+  // Nút bên trái: biểu tượng đứng sát mép, số cuộn ra về bên phải.
+  const side = (d: "desktop" | "mobile") => (roll && h[d].left > 0 ? ".hl .hl-btn{flex-direction:row-reverse}" : "");
+  const sides = `@media (min-width:768px){${side("desktop")}}@media (max-width:767px){${side("mobile")}}`;
   const list = h.template === 3 ? h.phones : h.phones.slice(0, 1);
   return (
     <div className={`hl fx-${h.effect}`}>
-      <style>{css + HOTLINE_FX_CSS}</style>
+      <style>{css + HOTLINE_FX_CSS + sides}</style>
       {list.map((p) => (
         <a key={p.tel} href={`tel:${p.tel}`} aria-label={`${h.title || "Gọi"} ${p.display}`} title={h.title || undefined}
-          className={`hl-btn flex items-center rounded-full shadow-lg ${h.template === 1 ? "" : "gap-3 pl-5 font-bold"}`}
-          style={{ "--hl": h.template === 1 ? h.bgIcon : h.bgHotline, ...(h.template === 1 ? {} : { background: h.bgHotline, color: h.textColor }) } as React.CSSProperties}>
-          {h.template !== 1 && <span>{p.display}</span>}
+          className={`hl-btn flex items-center rounded-full font-bold shadow-lg ${plain || roll ? "" : "gap-3 pl-5"}`}
+          style={{ "--hl": plain ? h.bgIcon : h.bgHotline, ...(plain ? {} : { background: h.bgHotline, color: h.textColor }) } as React.CSSProperties}>
+          {!plain && <span className={roll ? "hl-num" : undefined}>{p.display}</span>}
           {icon}
         </a>
       ))}
