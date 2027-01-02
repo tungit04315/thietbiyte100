@@ -19,9 +19,19 @@ export function Floating() {
   const isProduct = /^\/san-pham\/[^/]+/.test(path); // trang sản phẩm có thanh mua riêng
   useEffect(() => { const f = () => setTop(window.scrollY > 600); window.addEventListener("scroll", f, { passive: true }); f(); return () => window.removeEventListener("scroll", f); }, []);
   const round = "grid size-12 place-items-center rounded-full shadow-lg";
+  // Cùng góc với nút hotline hoặc nút chat thì nằm phía trên, không để bị che.
+  const lift = (d: "desktop" | "mobile", base: number) => {
+    const onLeft = socialRight;
+    const same = (w: { left: number; on: boolean }) => w.on && (w.left > 0) === onLeft;
+    const chat = social && same(social[d]) ? social[d].bottom + 72 : 0;
+    const calls = hotline?.enabled && same(hotline[d]) ? Math.max(hotline[d].bottom, chat && chat + 8) + (hotline.template === 3 ? hotline.phones.length : 1) * 56 + 8 : 0;
+    // Trên điện thoại còn thanh menu dưới đáy cao khoảng 64px.
+    const top = Math.max(chat, calls);
+    return Math.max(base, top && top + (d === "mobile" ? 64 : 0));
+  };
   return (
     <>
-      <div className={`fixed bottom-24 z-30 flex flex-col gap-3 lg:bottom-6 ${socialRight ? "left-3 lg:left-5" : "right-3 lg:right-5"}`}>
+      <div style={{ "--m": `${lift("mobile", 96)}px`, "--d": `${lift("desktop", 24)}px` } as React.CSSProperties} className={`fixed bottom-(--m) z-40 flex flex-col gap-3 lg:bottom-(--d) ${socialRight ? "left-3 lg:left-5" : "right-3 lg:right-5"}`}>
         {top && <button type="button" className={`${round} border border-line bg-white text-navy`} aria-label="Về đầu trang" onClick={() => window.scrollTo({ top: 0 })}><Icon n="up" /></button>}
         {!social && (
           <>
