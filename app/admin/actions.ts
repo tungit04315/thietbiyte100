@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { getDb } from "@cms/lib/db";
+import { firebaseAdminLogin } from "@cms/lib/firebase-login";
 import { clientKey, createSession, destroySession, getCurrentUser, logAccess, rateLimit, requireAdmin } from "@cms/lib/auth";
 import { isValidVnPhone, normalizePhone } from "@cms/lib/format";
 import { removeUpload, saveImage } from "@cms/lib/uploads";
@@ -398,12 +399,14 @@ export async function adminLogin(_prev: AdminState, fd: FormData): Promise<Admin
   // So khớp băm cả khi không có tài khoản để thời gian phản hồi không lộ email tồn tại.
   const match = bcrypt.compareSync(password, user?.password_hash ?? dummyHash()) && !!user;
   // Tài khoản khách đúng mật khẩu vẫn nhận cùng một thông báo: không tiết lộ ai là quản trị viên.
-  if (!match || user!.role !== "admin") {
+  const localOk = match && user!.role === "admin";
+  const userId = localOk ? user!.id : await firebaseAdminLogin(email, password);
+  if (!userId) {
     await logAccess("login_fail", user?.id ?? null, email);
     return { error: "Email hoặc mật khẩu không đúng, hoặc tài khoản không có quyền quản trị." };
   }
-  await createSession(user!.id, fd.get("remember") === "on");
-  await logAccess("login_ok", user!.id, email);
+  await createSession(userId, fd.get("remember") === "on");
+  await logAccess("login_ok", userId, email);
   await flash("success", "Đăng nhập quản trị thành công.");
   redirect(safeAdminNext(fd.get("next")));
 }
