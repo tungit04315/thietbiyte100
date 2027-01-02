@@ -5,14 +5,14 @@ import { connection } from "next/server";
 import { getDb } from "@cms/lib/db";
 import { pullDb } from "@cms/lib/sync";
 import { siteName } from "@cms/lib/identity";
-import { companyDefaults, getBranding, getCompany, getSocial, DEFAULT_COPYRIGHT, phoneList, safeUrl } from "@cms/lib/settings";
+import { companyDefaults, getBranding, getCompany, getHotline, getSocial, DEFAULT_COPYRIGHT, phoneList, safeUrl } from "@cms/lib/settings";
 import { SOCIAL_DESC, socialLabel, type FxItem } from "@cms/lib/social-shared";
 import { getHomeBanners } from "@cms/lib/banners";
 import { getCategories, listProducts } from "@cms/lib/queries";
 import { listActivePages, pageBodyHtml } from "@cms/lib/pages";
 import categoriesJson from "@/content/categories.json";
 import productsJson from "@/content/products.json";
-import { site, type Category, type Brand, type Product, type ShopData, type Slide, type Social } from "./data";
+import { site, type Category, type Brand, type Product, type ShopData, type Slide, type Social, type Hotline } from "./data";
 
 // Số hiển thị lấy từ chính liên kết Zalo để chữ và nơi mở ra luôn khớp nhau.
 // Liên kết không chứa số điện thoại (nhóm, OA…) thì không hiện số nào.
@@ -62,6 +62,13 @@ function social(): Social | null {
   if (!s.enabled || !items.length) return null;
   const { template, bg, textColor, desktop, mobile, effect, defaultOpen, showBadge, itemMode, itemBg, itemText, title, subtitle, message, ctaLabel, avatar } = s;
   return { template, bg, textColor, desktop, mobile, effect, defaultOpen, showBadge, itemMode, itemBg, itemText, title, subtitle, message, ctaLabel, avatar, ctaHref: safeUrl(s.ctaUrl) || items[0].href, items };
+}
+
+// null = quản trị chưa lưu, website giữ nút gọi có sẵn.
+function hotline(fallback: string): Hotline | null {
+  if (!getDb().prepare("SELECT 1 FROM site_settings WHERE key = 'hotline'").get()) return null;
+  const { enabled, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones } = getHotline();
+  return { enabled, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones: phoneList(phones === companyDefaults().hotline ? fallback : phones) };
 }
 
 export const getShopData = cache(async (): Promise<ShopData> => {
@@ -118,5 +125,5 @@ export const getShopData = cache(async (): Promise<ShopData> => {
 
   getDb();
   const info = contact();
-  return { brand: brand(info.displayName), site: info, categories, products, slides, policies, social: social() };
+  return { brand: brand(info.displayName), site: info, categories, products, slides, policies, social: social(), hotline: hotline(info.hotline) };
 });

@@ -17,7 +17,7 @@ export type Product = {
 export type Slide = { image: string; alt: string; link: string };
 export type Social = Pick<SocialCfg, "template" | "bg" | "textColor" | "desktop" | "mobile" | "effect" | "defaultOpen" | "showBadge" | "itemMode" | "itemBg" | "itemText" | "title" | "subtitle" | "message" | "ctaLabel" | "avatar"> & { ctaHref: string; items: FxItem[] };
 export type Brand = { logo: string; footerHtml: string; copyright: string };
-export type ShopData = { brand: Brand; social: Social | null; site: Site; categories: Category[]; products: Product[]; slides: Slide[]; policies: Record<string, { title: string; html: string }> };
+export type ShopData = { brand: Brand; social: Social | null; hotline: Hotline | null; site: Site; categories: Category[]; products: Product[]; slides: Slide[]; policies: Record<string, { title: string; html: string }> };
 export type Post = (typeof postsJson)[number];
 export const posts: Post[] = [...postsJson].sort((a, b) => b.date.localeCompare(a.date));
 export const img = (n: string) => `/images/${n}-minh-hoa.webp`;
@@ -31,3 +31,8 @@ export function meta(title: string, description: string, path: string, image = "
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }
+
+export type Hotline = {
+  enabled: boolean; template: 1 | 2 | 3; bgIcon: string; bgHotline: string; textColor: string; image: string; title: string;
+  desktop: Social["desktop"]; mobile: Social["desktop"]; phones: { display: string; tel: string }[];
+};

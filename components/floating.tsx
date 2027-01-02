@@ -9,9 +9,10 @@ import { Zalo } from "./zalo";
 import { useStore } from "./store";
 
 export function Floating() {
-  const { site, social } = useShop();
+  const { site, social, hotline } = useShop();
+  const phone = hotline?.phones[0]?.display || site.hotline;
   // Có nút mạng xã hội từ CMS: bỏ nút Liên hệ, Zalo có sẵn và đưa các nút còn lại để không đè lên nhau.
-  const socialRight = !!social && social.desktop.left === 0;
+  const socialRight = (!!social && social.desktop.left === 0) || (!!hotline?.enabled && hotline.desktop.on && hotline.desktop.left === 0);
   const [top, setTop] = useState(false);
   const { count } = useStore();
   const path = usePathname();
@@ -28,11 +29,11 @@ export function Floating() {
             <Zalo className={`${round} hidden bg-cyan font-bold text-navy lg:grid`} label="Nhắn Zalo">Zalo</Zalo>
           </>
         )}
-        <a href={tel(site.hotline)} className={`${round} hidden bg-blue text-white lg:grid`} aria-label={`Gọi ${site.hotline}`}><Icon n="phone" /></a>
+        {!hotline && <a href={tel(site.hotline)} className={`${round} hidden bg-blue text-white lg:grid`} aria-label={`Gọi ${site.hotline}`}><Icon n="phone" /></a>}
       </div>
       {!isProduct && (
         <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] text-xs font-semibold lg:hidden">
-          <a href={tel(site.hotline)} className="tab text-blue"><Icon n="phone" />Gọi ngay</a>
+          <a href={tel(phone)} className="tab text-blue"><Icon n="phone" />Gọi ngay</a>
           <Zalo className="tab"><Icon n="chat" />Zalo</Zalo>
           <Link href="/khach-mua-si/#bao-gia" className="tab"><Icon n="people" />Báo giá sỉ</Link>
           <Link href="/gio-hang/" className="tab"><Icon n="cart" />Giỏ hàng{count > 0 && ` (${count})`}</Link>

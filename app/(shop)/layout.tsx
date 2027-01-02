@@ -9,6 +9,7 @@ import { getShopData } from "@/lib/shop";
 import { getBranding } from "@cms/lib/settings";
 import { ShopProvider } from "@/components/shop-data";
 import { RefreshData } from "@/components/refresh-data";
+import { HotlineWidget } from "@/components/hotline-widget";
 import { SocialWidget } from "@/components/social-widget";
 import { tel } from "@/lib/format";
 import { StoreProvider } from "@/components/store";
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <StoreProvider>
           <RefreshData />
           {data.social && <SocialWidget s={data.social} />}
+          {data.hotline?.enabled && data.hotline.phones.length > 0 && <HotlineWidget h={data.hotline} social={data.social} />}
           <ScrollFx />
           <Header />
           <main id="noi-dung">{children}</main>
