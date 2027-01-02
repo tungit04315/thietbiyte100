@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveCompany, saveHotline, savePopup, saveSocial } from "@/app/admin/settings-actions";
 import type { Company, HotlineCfg, PopupCfg, SocialCfg } from "@cms/lib/settings";
+import { HOTLINE_FX, HOTLINE_FX_CSS } from "@cms/lib/hotline-fx";
 import { SOCIAL_TYPES } from "@cms/lib/settings-shared";
 import { ColorField, ConfigForm, Err, ImageDrop, MockPage, Panel, SpacingFields, TextArea, TextField, Toggle } from "./ConfigKit";
 import { Icon } from "./Icon";
@@ -125,6 +126,19 @@ export function HotlineForm({ h }: { h: HotlineCfg }) {
               <p className="text-sm font-semibold">Thiết bị</p>
               <SpacingFields prefix="desktop" title="Desktop" init={h.desktop} />
               <SpacingFields prefix="mobile" title="Mobile" init={h.mobile} />
+            </Panel>
+            <Panel title="Hiệu ứng">
+              <style>{HOTLINE_FX_CSS}</style>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {HOTLINE_FX.map(([k, label]) => (
+                  <label key={k} className={`fx-${k} flex cursor-pointer flex-col items-center gap-3 rounded-lg border border-line p-4 text-center text-sm`}>
+                    <span className="hl-btn grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: h.bgIcon, "--hl": h.bgIcon } as React.CSSProperties}>
+                      <span className="hl-ico grid h-11 w-11 place-items-center rounded-full"><span className="text-lg">✆</span></span>
+                    </span>
+                    <span className="flex items-center gap-2"><input type="radio" name="effect" value={k} defaultChecked={h.effect === k} className="h-4 w-4" />{label}</span>
+                  </label>
+                ))}
+              </div>
             </Panel>
             <Panel title="Thông tin điện thoại">
               <TextField id="title" label="Tiêu đề (vi)" defaultValue={h.title} maxLength={60} />

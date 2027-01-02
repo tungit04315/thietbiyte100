@@ -1,3 +1,4 @@
+import type { HotlineFx } from "./hotline-fx";
 import { getDb } from "./db";
 import { SITE } from "./config";
 
@@ -10,7 +11,7 @@ export interface Company {
 }
 export interface PopupCfg { enabled: boolean; repeat: boolean; title: string; content: string; link: string; image: string }
 export interface HotlineCfg {
-  enabled: boolean; template: 1 | 2 | 3; bgIcon: string; bgHotline: string; textColor: string;
+  enabled: boolean; effect: HotlineFx; template: 1 | 2 | 3; bgIcon: string; bgHotline: string; textColor: string;
   desktop: Spacing; mobile: Spacing; image: string; title: string; phones: string;
 }
 /** image: ảnh biểu tượng tải lên (/uploads/…); fa: lớp Font Awesome đã kiểm tra (vd. "fa-brands fa-facebook"). Ưu tiên: image > fa > biểu tượng vẽ sẵn theo kênh. */
@@ -45,7 +46,7 @@ const sp = (left: number, right: number, bottom: number): Spacing => ({ on: true
 export const brandingDefaults = (): BrandingCfg => ({ siteName: "", tagline: "", logo: "", favicon: "", footerHtml: "", copyright: DEFAULT_COPYRIGHT });
 export const popupDefaults = (): PopupCfg => ({ enabled: false, repeat: false, title: "", content: "", link: "", image: "" });
 export const hotlineDefaults = (): HotlineCfg => ({
-  enabled: true, template: 1, bgIcon: "#2563eb", bgHotline: "#2563eb", textColor: "#ffffff",
+  enabled: true, effect: "none", template: 1, bgIcon: "#2563eb", bgHotline: "#2563eb", textColor: "#ffffff",
   desktop: sp(0, 16, 16), mobile: sp(0, 16, 16), image: "", title: "Hotline", phones: "",
 });
 export const socialDefaults = (): SocialCfg => ({

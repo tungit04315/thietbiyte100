@@ -1,5 +1,6 @@
 "use server";
 
+import { isHotlineFx } from "@cms/lib/hotline-fx";
 import { flash } from "@cms/lib/flash";
 import { revalidatePath } from "next/cache";
 import { clientKey, requireAdmin } from "@cms/lib/auth";
@@ -96,7 +97,7 @@ export async function saveHotline(_p: CfgState, fd: FormData): Promise<CfgState>
   if (Object.keys(fe).length) return { error: "Vui lòng kiểm tra lại thông tin.", fieldErrors: fe };
   const t = Number(fd.get("template"));
   writeSetting("hotline", {
-    enabled: on(fd, "enabled"), template: t === 2 || t === 3 ? t : 1,
+    enabled: on(fd, "enabled"), effect: isHotlineFx(fd.get("effect")) ? fd.get("effect") : "none", template: t === 2 || t === 3 ? t : 1,
     bgIcon: normHex(s(fd, "bgIcon", 9), "#2563eb"), bgHotline: normHex(s(fd, "bgHotline", 9), "#2563eb"), textColor: normHex(s(fd, "textColor", 9), "#ffffff"),
     desktop: spacing(fd, "desktop"), mobile: spacing(fd, "mobile"), image: img.url, title: s(fd, "title", 60) || "Hotline", phones,
   });

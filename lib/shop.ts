@@ -67,8 +67,8 @@ function social(): Social | null {
 // null = quản trị chưa lưu, website giữ nút gọi có sẵn.
 function hotline(fallback: string): Hotline | null {
   if (!getDb().prepare("SELECT 1 FROM site_settings WHERE key = 'hotline'").get()) return null;
-  const { enabled, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones } = getHotline();
-  return { enabled, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones: phoneList(phones === companyDefaults().hotline ? fallback : phones) };
+  const { enabled, effect, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones } = getHotline();
+  return { enabled, effect, template, bgIcon, bgHotline, textColor, desktop, mobile, image, title, phones: phoneList(phones === companyDefaults().hotline ? fallback : phones) };
 }
 
 export const getShopData = cache(async (): Promise<ShopData> => {
